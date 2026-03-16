@@ -1,0 +1,109 @@
+{
+  "name": "devuni-trace",
+  "displayName": "DevUni Trace",
+  "description": "Signal generator + oscilloscope for time-series data visualization",
+  "version": "0.0.1",
+  "publisher": "devuni",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "devuni-trace.openTraceViewer",
+        "title": "DevUni Trace: Open Trace Viewer"
+      },
+      {
+        "command": "devuni-trace.updateConfig",
+        "title": "DevUni Trace: Update Config"
+      },
+      {
+        "command": "devuni-trace.pushData",
+        "title": "DevUni Trace: Push Data"
+      },
+      {
+        "command": "devuni-trace.runE2ETest",
+        "title": "DevUni Trace: Run E2E Test"
+      },
+      {
+        "command": "devuni-trace.runExternalDataTest",
+        "title": "DevUni Trace: Run External Data Test"
+      },
+      {
+        "command": "devuni-trace._extTestOnStart",
+        "title": "DevUni Trace: (internal) Ext Test OnStart"
+      },
+      {
+        "command": "devuni-trace._extTestOnStop",
+        "title": "DevUni Trace: (internal) Ext Test OnStop"
+      },
+      {
+        "command": "devuni-trace.runCallbackTest",
+        "title": "DevUni Trace: Run Callback Test (US-4 & US-5)"
+      },
+      {
+        "command": "devuni-trace.runPersistenceTest",
+        "title": "DevUni Trace: Run Persistence Test (US-6)"
+      },
+      {
+        "command": "devuni-trace.stopTrace",
+        "title": "DevUni Trace: Stop Trace Instance"
+      },
+      {
+        "command": "devuni-trace.revealWebview",
+        "title": "DevUni Trace: Reveal Trace Instance Webview"
+      },
+      {
+        "command": "devuni-trace.runPerformanceTest",
+        "title": "DevUni Trace: Run Performance Test (US-1)"
+      },
+      {
+        "command": "devuni-trace.runSyncTest",
+        "title": "DevUni Trace: Run Sync Test (US-2)"
+      },
+      {
+        "command": "devuni-trace.runStopApiTest",
+        "title": "DevUni Trace: Run Stop API Test (US-9)"
+      },
+      {
+        "command": "devuni-trace.runUpdateConfigTest",
+        "title": "DevUni Trace: Run UpdateConfig Test (channelList & taskList)"
+      },
+      {
+        "command": "devuni-trace.runRevealApiTest",
+        "title": "DevUni Trace: Run Reveal API Test (US-10)"
+      },
+      {
+        "command": "devuni-trace.destroyInstance",
+        "title": "DevUni Trace: Destroy Trace Instance"
+      },
+      {
+        "command": "devuni-trace.runDestroyApiTest",
+        "title": "DevUni Trace: Run Destroy Instance API Test"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "build-webview": "node esbuild-webview.js",
+    "watch-webview": "node esbuild-webview.js --watch",
+    "compile": "npm run build && npm run build-webview"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/tar": "^6.1.13",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.20.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "tar": "^7.5.11",
+    "uplot": "^1.6.30"
+  }
+}

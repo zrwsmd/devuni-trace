@@ -1,0 +1,12 @@
+.vscode/**
+src/**
+webview/**
+node_modules/**
+!node_modules/uplot/dist/**
+esbuild.js
+esbuild-webview.js
+tsconfig.json
+.gitignore
+trace-data/**
+doc/**
+codeReviewReport/**

@@ -1,0 +1,2120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>代码审查报告 - </title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .report-header {
+            background: #fff;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            border: 1px solid #e1e4e8;
+        }
+        .report-header h1 {
+            margin: 0 0 10px 0;
+            color: #24292e;
+        }
+        .report-meta {
+            color: #586069;
+            font-size: 14px;
+        }
+        .repo-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            background: #e3f2fd;
+            border-radius: 12px;
+            margin: 2px;
+        }
+        .review-content {
+            background: #fff;
+            padding: 20px;
+            border-radius: 6px;
+            border: 1px solid #e1e4e8;
+        }
+        .review-content > * {
+            position: relative !important;
+        }
+        .review-content h1,
+        .review-content h2,
+        .review-content h3,
+        .review-content h4,
+        .review-content h5,
+        .review-content h6 {
+            margin-top: 20px !important;
+            margin-bottom: 15px !important;
+            padding-top: 0 !important;
+            position: relative !important;
+            z-index: 1;
+        }
+        .review-content > h1:first-child,
+        .review-content > h2:first-child,
+        .review-content > h3:first-child,
+        .review-content > h4:first-child,
+        .review-content > h5:first-child,
+        .review-content > h6:first-child {
+            margin-top: 0 !important;
+        }
+        .review-content [style*="position: fixed"] {
+            position: relative !important;
+        }
+        .review-content > div {
+            margin-top: 15px !important;
+        }
+        .review-content > div:first-child {
+            margin-top: 0 !important;
+        }
+        @media print {
+            body {
+                background-color: #fff;
+                padding: 0;
+            }
+            .report-header {
+                page-break-after: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="report-header">
+        <h1>代码审查报告</h1>
+        <div class="report-meta">
+            <div>用户：<strong></strong></div><div>仓库：<span class="repo-badge">/DevUni-trace</span></div><div>生成时间：2026-02-27 09:55:32</div>
+        </div>
+    </div>
+    <div class="review-content">
+        
+<div class="container">
+<div class="markdown-body">
+<h1 id="ai--devuni-trace">AI 代码审核报告: DevUni-trace</h1>
+<h2 id="heading">一、提交信息</h2>
+<h3 id="heading-1">提交人信息</h3>
+<ul>
+<li><strong>提交人</strong>:  (<a href="mailto:cl6071051@sina.com">cl6071051@sina.com</a>)</li>
+<li><strong>提交SHA</strong>: 30db9405f20ce88bc87b2b9a1cdeeca5d7ff96c3</li>
+<li><strong>提交日期</strong>: 2026-02-26</li>
+<li><strong>提交说明</strong>: 第一次迭代</li>
+</ul>
+<h3 id="-">📊 代码变更统计</h3>
+<ul>
+<li><strong>新增行数</strong>: 3632</li>
+<li><strong>删除行数</strong>: 175</li>
+<li><strong>总变更行数</strong>: 3807</li>
+<li><strong>变更文件数</strong>: 8</li>
+</ul>
+<h3 id="--1">📁 变更文件列表</h3>
+<ul>
+<li><strong>doc/DevUniTrace-第一次迭代/01-Sprint概览.md</strong></li>
+<li><strong>doc/DevUniTrace-第一次迭代/02-用户故事与需求.md</strong></li>
+<li><strong>doc/DevUniTrace-第一次迭代/03-技术设计.md</strong></li>
+<li><strong>doc/DevUniTrace-第一次迭代/04-实现细节与关键代码.md</strong></li>
+<li><strong>doc/DevUniTrace-第一次迭代/05-Sprint回顾.md</strong></li>
+<li><strong>doc/DevUniTrace-第一次迭代/README.md</strong></li>
+<li><strong>src/TraceViewerProvider.ts</strong></li>
+<li><strong>webview/main.ts</strong></li>
+</ul>
+<h2 id="heading-2">二、项目概览</h2>
+<h3 id="heading-3">项目结构</h3>
+<pre><code>/aaa/DevUni-trace/ [变更文件]
+  ├── doc/
+  │   └── DevUniTrace-第一次迭代/
+  │       ├── 01-Sprint概览.md
+  │       ├── 02-用户故事与需求.md
+  │       ├── 03-技术设计.md
+  │       ├── 04-实现细节与关键代码.md
+  │       ├── 05-Sprint回顾.md
+  │       └── README.md
+  │   ├── 01-Sprint概览.md
+  │   ├── 02-用户故事与需求.md
+  │   ├── 03-技术设计.md
+  │   ├── 04-实现细节与关键代码.md
+  │   ├── 05-Sprint回顾.md
+  │   └── README.md
+  ├── src/
+  │   └── TraceViewerProvider.ts
+  ├── webview/
+  │   └── main.ts
+
+[共 8 个变更文件]
+</code></pre>
+<h3 id="heading-4">审核范围</h3>
+<ul>
+<li>核心文件: 2 个</li>
+<li>重要文件: 3 个</li>
+<li>标准文件: 3 个</li>
+</ul>
+<h2 id="heading-5">三、详细审核结果</h2>
+<h3 id="heading-6">核心文件审核结果</h3>
+<h4 id="-webviewmaints">文件: webview/main.ts</h4>
+<h5 id="heading-7">功能与架构概述</h5>
+<p>本文件 <code>webview/main.ts</code> 是一个 VS Code 扩展的 Webview 端实现，用于构建示波器风格的信号波形可视化工具。主要功能包括：</p>
+<ol>
+<li><strong>信号通道管理</strong>：支持创建、删除、配置多个信号通道（CH1-CH20），每通道可独立设置信号类型和参数</li>
+<li><strong>信号类型定义</strong>：支持正弦波(sine)、直流(line)、方波(square)、锯齿波(sawtooth)、AM/FM调制等6种信号类型</li>
+<li><strong>分组显示</strong>：允许将多个通道分组，同组通道共享一个图表显示，支持拖拽分组管理</li>
+<li><strong>交互式图表</strong>：基于 uPlot 库实现多子图显示，支持鼠标滚轮缩放（X轴全局/Y轴独立）、拖拽平移、鼠标悬停提示</li>
+<li><strong>视图控制</strong>：自动滚动模式、手动缩放/平移、Overview 全局视图</li>
+<li><strong>与扩展通信</strong>：通过 <code>vscode.postMessage</code> 与后端扩展双向通信</li>
+</ol>
+<p><strong>架构评价</strong>：采用传统的全局状态管理 + DOM 操作模式，代码组织清晰但模块化程度较低。使用了大量 <code>any</code> 类型妥协，类型安全较弱。无单元测试覆盖。</p>
+<hr/>
+<h5 id="heading-8">工作量评估</h5>
+<ul>
+<li><strong>代码行数</strong>：约 1650 行（不含空行和注释）</li>
+<li><strong>功能模块</strong>：9 个主要模块（DOM 工具、信号管理、分组管理、图表初始化、交互插件、数据更新、事件处理、UI 状态、消息通信）</li>
+<li><strong>实现复杂度</strong>：中等偏高，涉及 uPlot 库深度定制、多图表同步、拖拽交互、自定义插件开发</li>
+<li><strong>预计工时</strong>：3-5 人日（含调试）</li>
+</ul>
+<hr/>
+<h5 id="heading-9">代码质量评价</h5>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>评分</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>可读性</td>
+<td>🟢 良</td>
+<td>代码结构清晰，函数命名语义明确，注释充分</td>
+</tr>
+<tr>
+<td>可维护性</td>
+<td>🟡 中</td>
+<td>全局状态分散，模块间耦合度高，修改风险较大</td>
+</tr>
+<tr>
+<td>类型安全</td>
+<td>🔴 差</td>
+<td>大量使用 <code>any</code>，缺乏严格的类型约束</td>
+</tr>
+<tr>
+<td>性能意识</td>
+<td>🟡 中</td>
+<td>存在不必要的重绘和重复计算</td>
+</tr>
+<tr>
+<td>错误处理</td>
+<td>🔴 差</td>
+<td>缺少边界检查和异常捕获</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h5 id="heading-10">详细问题列表</h5>
+<hr/>
+<h6 id="---">##### 🔴 严重: 全局事件监听器未清理导致内存泄漏</h6>
+<p><strong>问题</strong>：全局鼠标移动/鼠标抬起事件监听器 (<code>ensureGlobalDragListeners</code>) 在首次拖拽交互时注册，但从未移除。随着 Webview 生命周期延长，这些监听器会持续占用内存。</p>
+<p><strong>涉及位置</strong>：</p>
+<ul>
+<li><code>ensureGlobalDragListeners</code> 函数（约第 780 行）</li>
+<li><code>window.addEventListener</code> 第 795 行和 823 行</li>
+</ul>
+<p><strong>原因</strong>：该函数使用 <code>_globalDragListenersRegistered</code> 标志防止重复注册，但没有提供任何清理机制。在单页 Webview 场景下，虽然影响相对有限，但如果 Webview 频繁重建（如通过 <code>reload</code> 或动态加载），会积累大量僵尸监听器。</p>
+<p><strong>改进建议</strong>：虽然在此场景下风险较低，但最佳实践是提供清理函数。建议添加：</p>
+<pre class="chroma"><span class="c1">// 在文件末尾或清理函数中调用
+</span><span class="c1"></span><span class="kd">function</span> <span class="nx">cleanupGlobalDragListeners</span><span class="p">()</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+  <span class="k">if</span> <span class="p">(</span><span class="nx">_globalDragListenersRegistered</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nb">window</span><span class="p">.</span><span class="nx">removeEventListener</span><span class="p">(</span><span class="s1">&#39;mousemove&#39;</span><span class="p">,</span> <span class="cm">/* 之前的事件处理函数引用 */</span><span class="p">);</span>
+    <span class="nb">window</span><span class="p">.</span><span class="nx">removeEventListener</span><span class="p">(</span><span class="s1">&#39;mouseup&#39;</span><span class="p">,</span> <span class="cm">/* 之前的事件处理函数引用 */</span><span class="p">);</span>
+    <span class="nx">_globalDragListenersRegistered</span> <span class="o">=</span> <span class="kc">false</span><span class="p">;</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</pre><p><strong>当前风险评级</strong>：🟡 中（因为 Webview 生命周期通常与 VS Code 同步）</p>
+<hr/>
+<h6 id="------uplot--acquirevscodeapi--any">##### 🔴 严重: 类型安全严重不足 - <code>uPlot</code> 和 <code>acquireVsCodeApi</code> 使用 <code>any</code></h6>
+<p><strong>问题</strong>：第 1-9 行声明的全局类型均使用 <code>any</code>，导致后续代码无法享受 TypeScript 类型检查带来的安全保障。</p>
+<p><strong>涉及位置</strong>：</p>
+<ul>
+<li>第 1-9 行：<code>declare function acquireVsCodeApi</code></li>
+<li>第 8 行：<code>declare const uPlot: any</code></li>
+</ul>
+<p><strong>原因</strong>：可能是快速原型开发遗留，或第三方库类型定义缺失。</p>
+<p><strong>改进建议</strong>：安装或手写类型定义：</p>
+<pre class="chroma"><span class="c1">// 使用 npm 安装：npm install @types/uplot 或 @types/vscode
+</span><span class="c1">// 或在项目根目录添加 types/uplot.d.ts
+</span><span class="c1"></span><span class="kr">interface</span> <span class="nx">uPlot</span> <span class="p">{</span>
+  <span class="k">new</span><span class="p">(</span><span class="nx">opts</span>: <span class="kt">uPlot.Options</span><span class="p">,</span> <span class="nx">data</span>: <span class="kt">any</span><span class="p">[],</span> <span class="nx">el</span>: <span class="kt">HTMLElement</span><span class="p">)</span><span class="o">:</span> <span class="nx">uPlotInstance</span><span class="p">;</span>
+  <span class="c1">// ...其他方法签名
+</span><span class="c1"></span><span class="p">}</span>
+
+<span class="kr">interface</span> <span class="nx">uPlotInstance</span> <span class="p">{</span>
+  <span class="nx">destroy</span><span class="p">()</span><span class="o">:</span> <span class="k">void</span><span class="p">;</span>
+  <span class="nx">setData</span><span class="p">(</span><span class="nx">data</span>: <span class="kt">any</span><span class="p">[],</span> <span class="p">...</span><span class="nx">args</span>: <span class="kt">any</span><span class="p">[])</span><span class="o">:</span> <span class="k">void</span><span class="p">;</span>
+  <span class="nx">setScale</span><span class="p">(</span><span class="nx">scale</span>: <span class="kt">string</span><span class="p">,</span> <span class="nx">opts</span>: <span class="kt">any</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span><span class="p">;</span>
+  <span class="nx">setSeries</span><span class="p">(</span><span class="nx">index</span>: <span class="kt">number</span><span class="p">,</span> <span class="nx">series</span>: <span class="kt">any</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span><span class="p">;</span>
+  <span class="nx">scales</span>: <span class="kt">Record</span><span class="p">&lt;</span><span class="nt">string</span><span class="err">,</span> <span class="na">any</span><span class="p">&gt;;</span>
+  <span class="nx">cursor</span>: <span class="kt">Record</span><span class="p">&lt;</span><span class="nt">string</span><span class="err">,</span> <span class="na">any</span><span class="p">&gt;;</span>
+  <span class="nx">data</span>: <span class="kt">any</span><span class="p">[];</span>
+  <span class="nx">over</span>: <span class="kt">HTMLElement</span><span class="p">;</span>
+<span class="p">}</span>
+</pre><hr/>
+<h6 id="---updatechartdata-">##### 🟡 中等: <code>updateChartData</code> 每次调用都触发完整重绘</h6>
+<p><strong>问题</strong>：在 <code>updateChartData</code> 函数中，无论数据量多少，每次都调用 <code>sc.setData(data, false)</code>，其中 <code>false</code> 参数表示不重绘，但随后又立即调用 <code>setScale</code> 触发实际重绘。这在高频数据更新（如 1kHz+ 采样率）时会造成性能瓶颈。</p>
+<p><strong>涉及位置</strong>：</p>
+<ul>
+<li>第 1043-1065 行</li>
+</ul>
+<p><strong>原因</strong>：数据更新策略简单粗暴，未考虑增量更新或节流。</p>
+<p><strong>改进建议</strong>：实现节流机制并优化数据推送：</p>
+<pre class="chroma"><span class="kd">let</span> <span class="nx">dataUpdateThrottle</span> <span class="o">=</span> <span class="kc">false</span><span class="p">;</span>
+<span class="kr">const</span> <span class="nx">MIN_UPDATE_INTERVAL</span> <span class="o">=</span> <span class="mi">16</span><span class="p">;</span> <span class="c1">// ~60fps
+</span><span class="c1"></span>
+<span class="kd">function</span> <span class="nx">updateChartDataThrottled</span><span class="p">(</span><span class="nx">msg</span>: <span class="kt">any</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+  <span class="k">if</span> <span class="p">(</span><span class="nx">dataUpdateThrottle</span><span class="p">)</span> <span class="k">return</span><span class="p">;</span>
+  <span class="nx">dataUpdateThrottle</span> <span class="o">=</span> <span class="kc">true</span><span class="p">;</span>
+  
+  <span class="nx">requestAnimationFrame</span><span class="p">(()</span> <span class="o">=&gt;</span> <span class="p">{</span>
+    <span class="nx">updateChartData</span><span class="p">(</span><span class="nx">msg</span><span class="p">);</span>
+    <span class="nx">dataUpdateThrottle</span> <span class="o">=</span> <span class="kc">false</span><span class="p">;</span>
+  <span class="p">});</span>
+<span class="p">}</span>
+
+<span class="c1">// 考虑增量追加而非全量替换（需 uPlot 支持）
+</span><span class="c1">// 或使用 Web Worker 处理数据格式化
+</span></pre><hr/>
+<h6 id="----serieschidx-">##### 🟡 中等: 缺少对 <code>series[chIdx]</code> 索引越界的边界检查</h6>
+<p><strong>问题</strong>：在 <code>updateChartData</code> 中，直接通过索引访问 <code>series[chIdx]</code>，未检查索引是否越界。虽然有 <code>slot.channelIndices</code> 过滤，但若后端数据不完整，仍可能导致脚本错误。</p>
+<p><strong>涉及位置</strong>：</p>
+<ul>
+<li>第 1048-1055 行</li>
+</ul>
+<p><strong>原因</strong>：对后端数据假设过于乐观，缺乏防御性编程。</p>
+<p><strong>改进建议</strong>：</p>
+<pre class="chroma"><span class="k">for</span> <span class="p">(</span><span class="kr">const</span> <span class="nx">chIdx</span> <span class="k">of</span> <span class="nx">slot</span><span class="p">.</span><span class="nx">channelIndices</span><span class="p">)</span> <span class="p">{</span>
+  <span class="kr">const</span> <span class="nx">channelData</span> <span class="o">=</span> <span class="nx">series</span><span class="p">[</span><span class="nx">chIdx</span><span class="p">];</span>
+  <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="nx">channelData</span> <span class="o">||</span> <span class="o">!</span><span class="nx">channelData</span><span class="p">.</span><span class="nx">values</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nx">warn</span><span class="p">(</span><span class="sb">`Channel data missing for index </span><span class="si">${</span><span class="nx">chIdx</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+    <span class="nx">data</span><span class="p">.</span><span class="nx">push</span><span class="p">([]);</span>
+    <span class="k">continue</span><span class="p">;</span>
+  <span class="p">}</span>
+  <span class="nx">data</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="nx">channelData</span><span class="p">.</span><span class="nx">values</span><span class="p">);</span>
+<span class="p">}</span>
+</pre><hr/>
+<h6 id="----1">##### 🟡 中等: 拖拽视口时消息发送未做去抖/节流限制</h6>
+<p><strong>问题</strong>：在拖拽交互中，<code>sendViewportChange</code> 通过 150ms 去抖调用，但在快速拖拽场景下仍可能产生大量消息。若后端处理不及时，可能导致消息积压。</p>
+<p><strong>涉及位置</strong>：</p>
+<ul>
+<li>第 797-802 行</li>
+</ul>
+<p><strong>原因</strong>：仅做了时间间隔去抖，未限制消息发送速率上限。</p>
+<p><strong>改进建议</strong>：</p>
+<pre class="chroma"><span class="kd">let</span> <span class="nx">viewportMsgQueue</span><span class="o">:</span> <span class="p">{</span> <span class="nx">tMin</span>: <span class="kt">number</span><span class="p">;</span> <span class="nx">tMax</span>: <span class="kt">number</span> <span class="p">}</span> <span class="o">|</span> <span class="kc">null</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+<span class="kd">let</span> <span class="nx">viewportSendPending</span> <span class="o">=</span> <span class="kc">false</span><span class="p">;</span>
+
+<span class="kd">function</span> <span class="nx">sendViewportChangeDebounced</span><span class="p">(</span><span class="nx">tMin</span>: <span class="kt">number</span><span class="p">,</span> <span class="nx">tMax</span>: <span class="kt">number</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+  <span class="nx">viewportMsgQueue</span> <span class="o">=</span> <span class="p">{</span> <span class="nx">tMin</span><span class="p">,</span> <span class="nx">tMax</span> <span class="p">};</span>
+  <span class="k">if</span> <span class="p">(</span><span class="nx">viewportSendPending</span><span class="p">)</span> <span class="k">return</span><span class="p">;</span>
+  
+  <span class="nx">viewportSendPending</span> <span class="o">=</span> <span class="kc">true</span><span class="p">;</span>
+  <span class="nx">setTimeout</span><span class="p">(()</span> <span class="o">=&gt;</span> <span class="p">{</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nx">viewportMsgQueue</span><span class="p">)</span> <span class="p">{</span>
+      <span class="kr">const</span> <span class="p">{</span> <span class="nx">tMin</span><span class="p">,</span> <span class="nx">tMax</span> <span class="p">}</span> <span class="o">=</span> <span class="nx">viewportMsgQueue</span><span class="p">;</span>
+      <span class="kr">const</span> <span class="nx">container</span> <span class="o">=</span> <span class="nx">$</span><span class="p">(</span><span class="s1">&#39;#subplots-container&#39;</span><span class="p">);</span>
+      <span class="nx">vscode</span><span class="p">.</span><span class="nx">postMessage</span><span class="p">({</span>
+        <span class="kr">type</span><span class="o">:</span> <span class="s1">&#39;viewport-change&#39;</span><span class="p">,</span>
+        <span class="nx">tMin</span><span class="p">,</span>
+        <span class="nx">tMax</span><span class="p">,</span>
+        <span class="nx">width</span><span class="o">:</span> <span class="p">(</span><span class="nx">container</span><span class="o">?</span><span class="p">.</span><span class="nx">clientWidth</span><span class="p">)</span> <span class="o">||</span> <span class="mi">800</span><span class="p">,</span>
+      <span class="p">});</span>
+    <span class="p">}</span>
+    <span class="nx">viewportSendPending</span> <span class="o">=</span> <span class="kc">false</span><span class="p">;</span>
+    <span class="nx">viewportMsgQueue</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+  <span class="p">},</span> <span class="mi">200</span><span class="p">);</span>
+<span class="p">}</span>
+</pre><hr/>
+<h6 id="---channel-colors--group-colors-">##### 🟢 轻微: <code>CHANNEL_COLORS</code> 和 <code>GROUP_COLORS</code> 颜色数组存在重复定义</h6>
+<p><strong>问题</strong>：第 13-17 行定义的 <code>CHANNEL_COLORS</code> 与第 99-104 行定义的 <code>GROUP_COLORS</code> 存在部分颜色重复（如 <code>#00d4ff</code> 同时出现），可能导致视觉区分度降低。</p>
+<p><strong>涉及位置</strong>：</p>
+<ul>
+<li>第 13-17 行 vs 第 99-104 行</li>
+</ul>
+<p><strong>改进建议</strong>：确保两套颜色完全独立，或使用CSS变量实现动态配色。</p>
+<hr/>
+<h6 id="---initsubcharts-">##### 🟢 轻微: <code>initSubCharts</code> 销毁旧图表时未完全清理关联状态</h6>
+<p><strong>问题</strong>：在 <code>initSubCharts</code> 中调用 <code>sc.destroy()</code> 后，未清理与该图表关联的其他状态（如 <code>_desiredYMin/Max</code> 缓存、自定义属性等）。虽然 uPlot 的 <code>destroy()</code> 会清理 DOM，但显式清理状态是更好实践。</p>
+<p><strong>涉及位置</strong>：</p>
+<ul>
+<li>第 882-889 行</li>
+</ul>
+<p><strong>改进建议</strong>：</p>
+<pre class="chroma"><span class="c1">// Destroy old charts
+</span><span class="c1"></span><span class="nx">subCharts</span><span class="p">.</span><span class="nx">forEach</span><span class="p">((</span><span class="nx">sc</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
+  <span class="c1">// 清理自定义属性
+</span><span class="c1"></span>  <span class="k">delete</span> <span class="p">(</span><span class="nx">sc</span> <span class="kr">as</span> <span class="kt">any</span><span class="p">).</span><span class="nx">_desiredYMin</span><span class="p">;</span>
+  <span class="k">delete</span> <span class="p">(</span><span class="nx">sc</span> <span class="kr">as</span> <span class="kt">any</span><span class="p">).</span><span class="nx">_desiredYMax</span><span class="p">;</span>
+  <span class="k">delete</span> <span class="p">(</span><span class="nx">sc</span> <span class="kr">as</span> <span class="kt">any</span><span class="p">).</span><span class="nx">_slotIndex</span><span class="p">;</span>
+  <span class="nx">sc</span><span class="p">.</span><span class="nx">destroy</span><span class="p">();</span>
+<span class="p">});</span>
+<span class="nx">subCharts</span> <span class="o">=</span> <span class="p">[];</span>
+</pre><hr/>
+<h6 id="---binarysearch-">##### 🟢 轻微: <code>binarySearch</code> 函数未处理空数组边界</h6>
+<p><strong>问题</strong>：<code>binarySearch</code> 函数在 <code>arr.length === 0</code> 时会进入死循环或返回不正确结果。调用方虽有空数组检查，但函数本身缺乏防御。</p>
+<p><strong>涉及位置</strong>：</p>
+<ul>
+<li>第 998-1015 行</li>
+</ul>
+<p><strong>改进建议</strong>：</p>
+<pre class="chroma"><span class="kd">function</span> <span class="nx">binarySearch</span><span class="p">(</span><span class="nx">arr</span>: <span class="kt">number</span><span class="p">[],</span> <span class="nx">target</span>: <span class="kt">number</span><span class="p">)</span><span class="o">:</span> <span class="kt">number</span> <span class="p">{</span>
+  <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="nx">arr</span> <span class="o">||</span> <span class="nx">arr</span><span class="p">.</span><span class="nx">length</span> <span class="o">===</span> <span class="mi">0</span><span class="p">)</span> <span class="k">return</span> <span class="o">-</span><span class="mi">1</span><span class="p">;</span>
+  <span class="kd">let</span> <span class="nx">lo</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+  <span class="kd">let</span> <span class="nx">hi</span> <span class="o">=</span> <span class="nx">arr</span><span class="p">.</span><span class="nx">length</span> <span class="o">-</span> <span class="mi">1</span><span class="p">;</span>
+  <span class="c1">// ... 现有逻辑
+</span><span class="c1"></span><span class="p">}</span>
+</pre><hr/>
+<h6 id="---dom-">##### 🟡 中等: DOM 选择器错误未捕获可能导致后续逻辑静默失败</h6>
+<p><strong>问题</strong>：多处使用 <code>$(&#39;#xxx&#39;)</code> 获取 DOM 元素，若元素不存在，后续操作会静默失败（如 <code>$(&#39;#panel-toggle&#39;)?.addEventListener(...)</code>）。这增加了调试难度。</p>
+<p><strong>涉及位置</strong>：</p>
+<ul>
+<li>第 125 行、第 232 行、第 237 行等</li>
+</ul>
+<p><strong>改进建议</strong>：添加开发环境断言：</p>
+<pre class="chroma"><span class="kd">function</span> <span class="nx">$</span><span class="p">(</span><span class="nx">sel</span>: <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="nx">HTMLElement</span> <span class="p">{</span>
+  <span class="kr">const</span> <span class="nx">el</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="nx">sel</span><span class="p">);</span>
+  <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="nx">el</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="sb">`DOM element not found: </span><span class="si">${</span><span class="nx">sel</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+    <span class="k">throw</span> <span class="k">new</span> <span class="nb">Error</span><span class="p">(</span><span class="sb">`DOM element not found: </span><span class="si">${</span><span class="nx">sel</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+  <span class="p">}</span>
+  <span class="k">return</span> <span class="nx">el</span> <span class="kr">as</span> <span class="nx">HTMLElement</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// 对于可选元素，使用安全的 ?. 链
+</span><span class="c1"></span><span class="nx">$</span><span class="p">(</span><span class="s1">&#39;#panel-toggle&#39;</span><span class="p">)</span><span class="o">?</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s1">&#39;click&#39;</span><span class="p">,</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="p">{</span> <span class="cm">/* ... */</span> <span class="p">});</span>
+</pre><hr/>
+<h6 id="----2">##### 🟢 轻微: 代码存在未使用变量</h6>
+<p><strong>问题</strong>：</p>
+<ul>
+<li><code>viewSpanMs</code> (第 117 行) 定义后仅在重置缩放时使用一次</li>
+<li><code>overviewChart</code> 在 <code>resizeCharts</code> 和 <code>updateChartData</code> 中使用，但初始化后无显式销毁逻辑</li>
+<li><code>_hoveredChartIdx</code> 追踪鼠标悬停但实际使用场景有限</li>
+</ul>
+<p><strong>涉及位置</strong>：</p>
+<ul>
+<li>第 117 行、第 121 行、第 870 行</li>
+</ul>
+<p><strong>改进建议</strong>：确认业务需求后删除未使用代码，或添加注释说明预期用途。</p>
+<hr/>
+<h5 id="heading-11">整体改进建议</h5>
+<ol>
+<li>
+<p><strong>类型安全增强</strong></p>
+<ul>
+<li>为 <code>uPlot</code> 和 <code>acquireVsCodeApi</code> 添加类型定义</li>
+<li>将 <code>any[]</code>、<code>Record&lt;string, any&gt;</code> 替换为具体接口</li>
+<li>为消息协议（<code>postMessage</code> 参数和 <code>message</code> 事件）定义 TypeScript 类型</li>
+</ul>
+</li>
+<li>
+<p><strong>模块化重构</strong></p>
+<ul>
+<li>将全局状态（<code>channels</code>, <code>curveGroups</code>, <code>subCharts</code> 等）封装为类或 Store</li>
+<li>提取 <code>ChartManager</code>、<code>ChannelManager</code> 等独立模块</li>
+<li>降低模块间耦合，提高可测试性</li>
+</ul>
+</li>
+<li>
+<p><strong>性能优化</strong></p>
+<ul>
+<li>实现 <code>updateChartData</code> 节流机制</li>
+<li>考虑增量数据推送替代全量重绘</li>
+<li>使用 <code>requestAnimationFrame</code> 协调 UI 更新</li>
+</ul>
+</li>
+<li>
+<p><strong>错误处理与容错</strong></p>
+<ul>
+<li>为所有 DOM 查询添加存在性检查和错误日志</li>
+<li>添加后端消息超处理（超时重试、状态回退）</li>
+<li>边界检查（数组索引、对象属性访问）</li>
+</ul>
+</li>
+<li>
+<p><strong>测试覆盖</strong></p>
+<ul>
+<li>补充单元测试（工具函数、状态管理）</li>
+<li>添加集成测试（消息通信、图表渲染）</li>
+</ul>
+</li>
+</ol>
+<hr/>
+<h5 id="heading-12">总结性评价</h5>
+<p>本次代码审查发现 <strong>2 个严重问题</strong>、<strong>4 个中等优先级问题</strong> 和 <strong>4 个轻微问题</strong>。整体代码功能完整，实现了一个较为复杂的 Webview 图表系统，但在类型安全、错误处理和性能方面存在明显短板。</p>
+<p><strong>核心风险</strong>：</p>
+<ul>
+<li>类型安全的缺失增加了运行时错误风险</li>
+<li>内存管理不当（事件监听器未清理）在长期运行场景下可能导致泄漏</li>
+<li>性能瓶颈在高频数据更新时会影响用户体验</li>
+</ul>
+<p><strong>积极方面</strong>：</p>
+<ul>
+<li>代码结构清晰，逻辑完整</li>
+<li>UI/UX 交互设计较为完善（拖拽、缩放、提示、分组）</li>
+<li>使用了现代化的图表库（uPlot）和设计风格（示波器霓虹配色）</li>
+</ul>
+<p>建议优先解决类型安全和边界检查问题，中期进行模块化重构以提升可维护性。</p>
+<hr/>
+<h4 id="-srctraceviewerproviderts">文件: src/TraceViewerProvider.ts</h4>
+<h5 id="heading-13">功能与架构概述</h5>
+<p>本代码是VS Code扩展&#34;DevUni Trace&#34;的核心提供者类，负责创建和管理示波器风格的追踪数据可视化面板。主要功能包括：</p>
+<ol>
+<li><strong>Webview面板管理</strong>：创建并管理示波器UI界面，使用uPlot库进行数据绑定</li>
+<li><strong>信号生成</strong>：集成SignalGenerator产生多种信号波形（正弦、方波、噪声等）</li>
+<li><strong>数据管理</strong>：通过CurveManager管理多条曲线数据，支持动态曲线分组</li>
+<li><strong>数据持久化</strong>：自动将采集数据写入CSV文件</li>
+<li><strong>视口控制</strong>：支持自动滚动、手动缩放、时间窗口调整等功能</li>
+</ol>
+<p><strong>总体评价</strong>：代码架构清晰，采用经典的分层结构（UI层/数据层/业务层），实现了完整的信号采集-显示-存储流程。但存在资源管理不完善、类型安全缺失、性能优化空间等问题。</p>
+<h5 id="heading-14">工作量评估</h5>
+<ul>
+<li>代码规模：约750行（含内联HTML/CSS约500行）</li>
+<li>功能完整性：⭐⭐⭐⭐☆ (80%)</li>
+<li>架构合理性：⭐⭐⭐⭐☆ (75%)</li>
+<li>审查建议工作量：约2-3小时修复</li>
+</ul>
+<h5 id="heading-15">代码质量评价</h5>
+<ul>
+<li><strong>优点</strong>：模块化较好，职责清晰；UI模板完整；状态管理逻辑较完善</li>
+<li><strong>缺点</strong>：
+<ul>
+<li>缺乏TypeScript类型约束，大量使用<code>any</code></li>
+<li>资源生命周期管理不完善</li>
+<li>错误处理机制薄弱</li>
+<li>性能调优空间大</li>
+<li>HTML模板与逻辑耦合严重</li>
+</ul>
+</li>
+</ul>
+<h5 id="heading-16">详细问题列表</h5>
+<h5 id="--">🔴 严重: 事件监听器未正确清理导致内存泄漏</h5>
+<p><strong>问题</strong>：<code>TraceViewerProvider</code>在<code>_startGeneration</code>方法中为<code>this._signalGenerator.on(&#39;data&#39;, ...)</code>添加了事件监听器，但在<code>_dispose</code>方法中并未移除该监听器。这会导致：</p>
+<ul>
+<li>即使Webview面板关闭，回调函数仍然持有对<code>this._curveManager</code>和<code>this._csvWriter</code>的引用</li>
+<li>如果SignalGenerator是EventEmitter实现，监听器不会被自动清理</li>
+</ul>
+<p><strong>涉及文件与行号</strong>：</p>
+<ul>
+<li><code>src/TraceViewerProvider.ts</code> 第147-151行（添加监听器）</li>
+<li><code>src/TraceViewerProvider.ts</code> 第78-86行（_dispose方法缺少清理）</li>
+</ul>
+<p><strong>改进建议</strong>：</p>
+<pre class="chroma"><span class="c1">// 在类中添加私有属性保存监听器引用
+</span><span class="c1"></span><span class="kr">private</span> <span class="nx">_dataListener</span><span class="o">:</span> <span class="p">((</span><span class="nx">batch</span>: <span class="kt">DataBatch</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="k">void</span><span class="p">)</span> <span class="o">|</span> <span class="kc">null</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+
+<span class="c1">// 在 _startGeneration 中
+</span><span class="c1"></span><span class="k">this</span><span class="p">.</span><span class="nx">_dataListener</span> <span class="o">=</span> <span class="p">(</span><span class="nx">batch</span>: <span class="kt">DataBatch</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
+  <span class="k">this</span><span class="p">.</span><span class="nx">_curveManager</span><span class="p">.</span><span class="nx">appendBatch</span><span class="p">(</span><span class="nx">batch</span><span class="p">);</span>
+  <span class="k">this</span><span class="p">.</span><span class="nx">_csvWriter</span><span class="p">.</span><span class="nx">appendBatch</span><span class="p">(</span><span class="nx">batch</span><span class="p">);</span>
+<span class="p">};</span>
+<span class="k">this</span><span class="p">.</span><span class="nx">_signalGenerator</span><span class="o">!</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">&#39;data&#39;</span><span class="p">,</span> <span class="k">this</span><span class="p">.</span><span class="nx">_dataListener</span><span class="p">);</span>
+
+<span class="c1">// 在 _dispose 中添加清理
+</span><span class="c1"></span><span class="k">if</span> <span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">_dataListener</span> <span class="o">&amp;&amp;</span> <span class="k">this</span><span class="p">.</span><span class="nx">_signalGenerator</span><span class="p">)</span> <span class="p">{</span>
+  <span class="k">this</span><span class="p">.</span><span class="nx">_signalGenerator</span><span class="p">.</span><span class="nx">off</span><span class="p">(</span><span class="s1">&#39;data&#39;</span><span class="p">,</span> <span class="k">this</span><span class="p">.</span><span class="nx">_dataListener</span><span class="p">);</span>
+  <span class="k">this</span><span class="p">.</span><span class="nx">_dataListener</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+<span class="p">}</span>
+</pre><hr/>
+<h5 id="---1">🔴 严重: 数据无限累积导致内存耗尽</h5>
+<p><strong>问题</strong>：代码中未对历史数据进行任何限制或清理机制。随着采集时间增长，<code>_curveManager.curves</code>中的数据会无限增长，最终导致VS Code扩展进程内存耗尽崩溃。</p>
+<p><strong>涉及文件与行号</strong>：</p>
+<ul>
+<li><code>src/TraceViewerProvider.ts</code> 第147-150行（appendBatch持续添加数据）</li>
+</ul>
+<p><strong>改进建议</strong>：实现数据窗口滚动机制，控制内存使用：</p>
+<pre class="chroma"><span class="kr">private</span> <span class="nx">_maxDataPoints</span> <span class="o">=</span> <span class="mi">100000</span><span class="p">;</span> <span class="c1">// 可配置的最大数据点
+</span><span class="c1"></span>
+<span class="c1">// 在 appendBatch 后检查数据量并裁剪
+</span><span class="c1"></span><span class="k">if</span> <span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">_curveManager</span><span class="p">.</span><span class="nx">totalPoints</span> <span class="o">&gt;</span> <span class="k">this</span><span class="p">.</span><span class="nx">_maxDataPoints</span><span class="p">)</span> <span class="p">{</span>
+  <span class="kr">const</span> <span class="nx">excess</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nx">_curveManager</span><span class="p">.</span><span class="nx">totalPoints</span> <span class="o">-</span> <span class="k">this</span><span class="p">.</span><span class="nx">_maxDataPoints</span><span class="p">;</span>
+  <span class="k">this</span><span class="p">.</span><span class="nx">_curveManager</span><span class="p">.</span><span class="nx">trimOldest</span><span class="p">(</span><span class="nx">excess</span><span class="p">);</span>
+<span class="p">}</span>
+</pre><hr/>
+<h5 id="---2">🟡 中等: 同步文件系统操作可能阻塞事件循环</h5>
+<p><strong>问题</strong>：构造函数中使用<code>fs.mkdirSync</code>同步创建目录，这在扩展启动时可能造成短暂阻塞。如果目录创建失败（如权限问题），会直接抛出异常导致扩展初始化失败。</p>
+<p><strong>涉及文件与行号</strong>：</p>
+<ul>
+<li><code>src/TraceViewerProvider.ts</code> 第63行</li>
+</ul>
+<p><strong>改进建议</strong>：</p>
+<pre class="chroma"><span class="c1">// 使用异步API或添加错误处理
+</span><span class="c1"></span><span class="k">try</span> <span class="p">{</span>
+  <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="nx">fs</span><span class="p">.</span><span class="nx">existsSync</span><span class="p">(</span><span class="nx">traceDataDir</span><span class="p">))</span> <span class="p">{</span>
+    <span class="nx">fs</span><span class="p">.</span><span class="nx">mkdirSync</span><span class="p">(</span><span class="nx">traceDataDir</span><span class="p">,</span> <span class="p">{</span> <span class="nx">recursive</span>: <span class="kt">true</span> <span class="p">});</span>
+  <span class="p">}</span>
+<span class="p">}</span> <span class="k">catch</span> <span class="p">(</span><span class="nx">err</span><span class="p">)</span> <span class="p">{</span>
+  <span class="nx">vscode</span><span class="p">.</span><span class="nb">window</span><span class="p">.</span><span class="nx">showErrorMessage</span><span class="p">(</span><span class="sb">`Failed to create trace data directory: </span><span class="si">${</span><span class="nx">err</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+  <span class="c1">// 可以选择降级运行或退出
+</span><span class="c1"></span><span class="p">}</span>
+</pre><hr/>
+<h5 id="--refresh-timer-">🟡 中等: refresh timer 逻辑存在竞态条件风险</h5>
+<p><strong>问题</strong>：在<code>_sendDownsampledData</code>方法中，当<code>_autoScroll</code>为false且<code>_viewport</code>为null时，会基于当前曲线数据计算viewport。但如果在timer触发期间数据正在被修改（<code>_signalGenerator</code>正在append数据），可能导致计算出的tMax不准确或不一致。</p>
+<p><strong>涉及文件与行号</strong>：</p>
+<ul>
+<li><code>src/TraceViewerProvider.ts</code> 第206-214行</li>
+</ul>
+<p><strong>改进建议</strong>：添加数据一致性保护：</p>
+<pre class="chroma"><span class="kr">private</span> <span class="nx">_sendDownsampledData</span><span class="p">()</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+  <span class="c1">// 创建数据快照，避免在遍历过程中数据被修改
+</span><span class="c1"></span>  <span class="kr">const</span> <span class="nx">curvesSnapshot</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nx">_curveManager</span><span class="p">.</span><span class="nx">curves</span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="nx">curve</span> <span class="o">=&gt;</span> <span class="p">({</span>
+    <span class="nx">name</span>: <span class="kt">curve.name</span><span class="p">,</span>
+    <span class="nx">timestamps</span><span class="o">:</span> <span class="p">[...</span><span class="nx">curve</span><span class="p">.</span><span class="nx">timestamps</span><span class="p">],</span>
+    <span class="nx">values</span><span class="o">:</span> <span class="p">[...</span><span class="nx">curve</span><span class="p">.</span><span class="nx">values</span><span class="p">],</span>
+    <span class="nx">length</span>: <span class="kt">curve.length</span>
+  <span class="p">}));</span>
+  
+  <span class="c1">// 后续使用 curvesSnapshot 而非 this._curveManager.curves
+</span><span class="c1"></span><span class="p">}</span>
+</pre><hr/>
+<h5 id="---3">🟡 中等: 类型安全严重缺失</h5>
+<p><strong>问题</strong>：多处使用<code>any</code>类型进行参数传递，降低了代码的可维护性和安全性：</p>
+<ul>
+<li><code>_handleMessage(msg: any)</code> - 消息类型完全无约束</li>
+<li><code>_postMessage(msg: any)</code> - 消息结构不明确</li>
+<li><code>on(&#39;data&#39;, (batch: DataBatch) =&gt; {...})</code> - 依赖外部类型定义</li>
+</ul>
+<p><strong>涉及文件与行号</strong>：</p>
+<ul>
+<li><code>src/TraceViewerProvider.ts</code> 第89行、第251行</li>
+</ul>
+<p><strong>改进建议</strong>：定义明确的接口和类型：</p>
+<pre class="chroma"><span class="c1">// 定义Webview消息类型
+</span><span class="c1"></span><span class="kr">interface</span> <span class="nx">ViewMessage</span> <span class="p">{</span>
+  <span class="kr">type</span><span class="o">:</span> <span class="s1">&#39;start&#39;</span> <span class="o">|</span> <span class="s1">&#39;stop&#39;</span> <span class="o">|</span> <span class="s1">&#39;viewport-change&#39;</span> <span class="o">|</span> <span class="s1">&#39;zoom-change&#39;</span> <span class="o">|</span> <span class="s1">&#39;auto-scroll&#39;</span> <span class="o">|</span> <span class="s1">&#39;request-full-update&#39;</span> <span class="o">|</span> <span class="s1">&#39;webview-ready&#39;</span><span class="p">;</span>
+  <span class="nx">config?</span>: <span class="kt">DataSourceConfig</span><span class="p">;</span>
+  <span class="nx">tMin?</span>: <span class="kt">number</span><span class="p">;</span>
+  <span class="nx">tMax?</span>: <span class="kt">number</span><span class="p">;</span>
+  <span class="nx">width?</span>: <span class="kt">number</span><span class="p">;</span>
+  <span class="nx">spanMs?</span>: <span class="kt">number</span><span class="p">;</span>
+  <span class="nx">enabled?</span>: <span class="kt">boolean</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kr">interface</span> <span class="nx">WebviewMessage</span> <span class="p">{</span>
+  <span class="kr">type</span><span class="o">:</span> <span class="s1">&#39;state-change&#39;</span> <span class="o">|</span> <span class="s1">&#39;data-update&#39;</span><span class="p">;</span>
+  <span class="nx">running?</span>: <span class="kt">boolean</span><span class="p">;</span>
+  <span class="nx">channelNames?</span>: <span class="kt">string</span><span class="p">[];</span>
+  <span class="nx">series?</span>: <span class="kt">SeriesData</span><span class="p">[];</span>
+  <span class="c1">// ... 其他字段
+</span><span class="c1"></span><span class="p">}</span>
+
+<span class="kr">private</span> <span class="nx">_handleMessage</span><span class="p">(</span><span class="nx">msg</span>: <span class="kt">ViewMessage</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span> <span class="p">...</span> <span class="p">}</span>
+<span class="kr">private</span> <span class="nx">_postMessage</span><span class="p">(</span><span class="nx">msg</span>: <span class="kt">WebviewMessage</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span> <span class="p">...</span> <span class="p">}</span>
+</pre><hr/>
+<h5 id="---4">🟡 中等: 错误处理不完善</h5>
+<p><strong>问题</strong>：</p>
+<ol>
+<li><code>SignalGenerator</code>构造函数调用未进行异常捕获</li>
+<li><code>CurveManager.initialize</code>可能失败但无回退机制</li>
+<li>文件写入失败（如磁盘满）未处理</li>
+</ol>
+<p><strong>涉及文件与行号</strong>：</p>
+<ul>
+<li><code>src/TraceViewerProvider.ts</code> 第141-145行</li>
+</ul>
+<p><strong>改进建议</strong>：</p>
+<pre class="chroma"><span class="kr">private</span> <span class="kr">async</span> <span class="nx">_startGeneration</span><span class="p">(</span><span class="nx">config</span>: <span class="kt">DataSourceConfig</span><span class="p">)</span><span class="o">:</span> <span class="nx">Promise</span><span class="p">&lt;</span><span class="nt">void</span><span class="p">&gt;</span> <span class="p">{</span>
+  <span class="k">try</span> <span class="p">{</span>
+    <span class="k">if</span> <span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">_signalGenerator</span><span class="o">?</span><span class="p">.</span><span class="nx">isRunning</span><span class="p">)</span> <span class="p">{</span>
+      <span class="k">return</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="k">this</span><span class="p">.</span><span class="nx">_signalGenerator</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">SignalGenerator</span><span class="p">(</span><span class="s1">&#39;sig-gen-1&#39;</span><span class="p">,</span> <span class="nx">config</span><span class="p">);</span>
+    <span class="k">this</span><span class="p">.</span><span class="nx">_curveManager</span><span class="p">.</span><span class="nx">initialize</span><span class="p">(</span><span class="nx">config</span><span class="p">);</span>
+    
+    <span class="c1">// 验证初始化成功
+</span><span class="c1"></span>    <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="k">this</span><span class="p">.</span><span class="nx">_signalGenerator</span> <span class="o">||</span> <span class="o">!</span><span class="k">this</span><span class="p">.</span><span class="nx">_curveManager</span><span class="p">)</span> <span class="p">{</span>
+      <span class="k">throw</span> <span class="k">new</span> <span class="nb">Error</span><span class="p">(</span><span class="s1">&#39;Failed to initialize data source&#39;</span><span class="p">);</span>
+    <span class="p">}</span>
+    
+    <span class="k">this</span><span class="p">.</span><span class="nx">_csvWriter</span><span class="p">.</span><span class="nx">startSession</span><span class="p">(</span><span class="nx">config</span><span class="p">);</span>
+    <span class="c1">// ... 后续逻辑
+</span><span class="c1"></span>  <span class="p">}</span> <span class="k">catch</span> <span class="p">(</span><span class="nx">error</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">vscode</span><span class="p">.</span><span class="nb">window</span><span class="p">.</span><span class="nx">showErrorMessage</span><span class="p">(</span><span class="sb">`Failed to start generation: </span><span class="si">${</span><span class="nx">error</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+    <span class="k">this</span><span class="p">.</span><span class="nx">_cleanupAfterError</span><span class="p">();</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</pre><hr/>
+<h5 id="--magic-numbers-">🟢 轻微: Magic Numbers 缺乏统一管理</h5>
+<p><strong>问题</strong>：代码中多处使用硬编码的数值常量，缺乏集中管理：</p>
+<ul>
+<li><code>TARGET_POINTS = 2000</code></li>
+<li><code>REFRESH_INTERVAL_MS = 100</code></li>
+<li><code>_viewSpanMs = 5000</code></li>
+<li><code>overviewPoints = Math.min(500, firstCurve.length)</code></li>
+</ul>
+<p><strong>涉及文件与行号</strong>：</p>
+<ul>
+<li><code>src/TraceViewerProvider.ts</code> 第11-13行、第189行、第223行</li>
+</ul>
+<p><strong>改进建议</strong>：提取为配置接口或类常量：</p>
+<pre class="chroma"><span class="kr">interface</span> <span class="nx">TraceViewerConfig</span> <span class="p">{</span>
+  <span class="nx">targetPoints</span>: <span class="kt">number</span><span class="p">;</span>
+  <span class="nx">refreshIntervalMs</span>: <span class="kt">number</span><span class="p">;</span>
+  <span class="nx">defaultViewSpanMs</span>: <span class="kt">number</span><span class="p">;</span>
+  <span class="nx">overviewPoints</span>: <span class="kt">number</span><span class="p">;</span>
+  <span class="nx">maxDataPoints</span>: <span class="kt">number</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kr">const</span> <span class="nx">DEFAULT_CONFIG</span>: <span class="kt">TraceViewerConfig</span> <span class="o">=</span> <span class="p">{</span>
+  <span class="nx">targetPoints</span>: <span class="kt">2000</span><span class="p">,</span>
+  <span class="nx">refreshIntervalMs</span>: <span class="kt">100</span><span class="p">,</span>
+  <span class="nx">defaultViewSpanMs</span>: <span class="kt">5000</span><span class="p">,</span>
+  <span class="nx">overviewPoints</span>: <span class="kt">500</span><span class="p">,</span>
+  <span class="nx">maxDataPoints</span>: <span class="kt">100000</span>
+<span class="p">};</span>
+</pre><hr/>
+<h5 id="---autoscroll---viewport-">🟢 轻微: _autoScroll 和 _viewport 状态逻辑可读性差</h5>
+<p><strong>问题</strong>：<code>_autoScroll</code>和<code>_viewport</code>的状态转换逻辑分散在多个方法中，难以追踪和维护。特别是第116-124行的逻辑复杂，难以理解意图。</p>
+<p><strong>涉及文件与行号</strong>：</p>
+<ul>
+<li><code>src/TraceViewerProvider.ts</code> 第95-127行</li>
+</ul>
+<p><strong>改进建议</strong>：提取为独立的状态管理方法：</p>
+<pre class="chroma"><span class="kr">private</span> <span class="nx">_updateViewportState</span><span class="p">(</span><span class="nx">enabled</span>: <span class="kt">boolean</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+  <span class="k">this</span><span class="p">.</span><span class="nx">_autoScroll</span> <span class="o">=</span> <span class="nx">enabled</span><span class="p">;</span>
+  
+  <span class="k">if</span> <span class="p">(</span><span class="nx">enabled</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">this</span><span class="p">.</span><span class="nx">_viewport</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span> <span class="c1">// 释放手动viewport
+</span><span class="c1"></span>    <span class="k">this</span><span class="p">.</span><span class="nx">_sendDownsampledData</span><span class="p">();</span>
+    <span class="k">return</span><span class="p">;</span>
+  <span class="p">}</span>
+  
+  <span class="c1">// 禁用自动滚动时，冻结当前视口
+</span><span class="c1"></span>  <span class="k">this</span><span class="p">.</span><span class="nx">_viewport</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nx">_freezeCurrentViewport</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="kr">private</span> <span class="nx">_freezeCurrentViewport</span><span class="p">()</span><span class="o">:</span> <span class="nx">Viewport</span> <span class="o">|</span> <span class="kc">null</span> <span class="p">{</span>
+  <span class="kr">const</span> <span class="nx">curves</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nx">_curveManager</span><span class="p">.</span><span class="nx">curves</span><span class="p">;</span>
+  <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="nx">curves</span><span class="p">.</span><span class="nx">length</span> <span class="o">||</span> <span class="o">!</span><span class="nx">curves</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="nx">length</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">return</span> <span class="kc">null</span><span class="p">;</span>
+  <span class="p">}</span>
+  
+  <span class="kr">const</span> <span class="nx">tMax</span> <span class="o">=</span> <span class="nx">curves</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="nx">timestamps</span><span class="p">[</span><span class="nx">curves</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="nx">length</span> <span class="o">-</span> <span class="mi">1</span><span class="p">];</span>
+  <span class="kr">const</span> <span class="nx">tMin</span> <span class="o">=</span> <span class="nb">Math</span><span class="p">.</span><span class="nx">max</span><span class="p">(</span><span class="nx">curves</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="nx">timestamps</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="nx">tMax</span> <span class="o">-</span> <span class="k">this</span><span class="p">.</span><span class="nx">_viewSpanMs</span><span class="p">);</span>
+  
+  <span class="k">return</span> <span class="p">{</span> <span class="nx">tMin</span><span class="p">,</span> <span class="nx">tMax</span><span class="p">,</span> <span class="nx">width</span>: <span class="kt">TARGET_POINTS</span> <span class="p">};</span>
+<span class="p">}</span>
+</pre><hr/>
+<h5 id="--html">🟢 轻微: HTML模板过长且与逻辑耦合</h5>
+<p><strong>问题</strong>：<code>_getHtmlContent</code>方法返回了超过400行的HTML模板代码，与TypeScript逻辑混在一起，难以维护和修改。</p>
+<p><strong>涉及文件与行号</strong>：</p>
+<ul>
+<li><code>src/TraceViewerProvider.ts</code> 第255-741行</li>
+</ul>
+<p><strong>改进建议</strong>：</p>
+<ol>
+<li>将HTML/CSS模板提取到独立的<code>.html</code>文件中</li>
+<li>使用模板引擎（如handlebars）或预编译</li>
+<li>将CSS样式移至独立的<code>.css</code>文件</li>
+</ol>
+<hr/>
+<h5 id="heading-17">整体改进建议</h5>
+<ol>
+<li><strong>资源管理强化</strong>：完善所有事件监听器的生命周期管理，确保_dispose中彻底清理</li>
+<li><strong>类型安全增强</strong>：全面引入TypeScript严格类型定义，移除<code>any</code>类型使用</li>
+<li><strong>性能优化</strong>：
+<ul>
+<li>实现数据量上限控制</li>
+<li>考虑使用WebWorker进行下采样计算</li>
+<li>优化postMessage频率（可添加节流）</li>
+</ul>
+</li>
+<li><strong>错误处理完善</strong>：为所有外部操作添加try-catch和用户友好的错误提示</li>
+<li><strong>代码结构优化</strong>：分离HTML模板、提取常量配置、增强状态管理可读性</li>
+</ol>
+<hr/>
+<h5 id="heading-18">总结性评价</h5>
+<p>该代码实现了完整的示波器追踪功能，架构设计合理，但在<strong>资源管理</strong>和<strong>类型安全</strong>方面存在明显短板。最关键的问题是事件监听器未清理和数据无限累积，这可能导致长时间运行后的内存泄漏和进程崩溃。建议优先修复这两个严重问题，再逐步完善错误处理和类型约束。</p>
+<p>代码整体质量：<strong>★★★☆☆</strong> (3/5)
+可维护性：<strong>★★☆☆☆</strong> (2/5)
+安全性：<strong>★★★☆☆</strong> (3/5)
+性能：<strong>★★★☆☆</strong> (3/5)</p>
+<hr/>
+<h3 id="heading-19">重要文件审核结果</h3>
+<h4 id="-docdevunitrace-04-md">文件: doc/DevUniTrace-第一次迭代/04-实现细节与关键代码.md</h4>
+<h5 id="heading-20">功能与架构概述</h5>
+<p>本项目DevUniTrace是一个VS Code扩展，用于示波器数据可视化与分析。整体架构分为三层：</p>
+<ol>
+<li><strong>数据源层</strong> (<code>SignalGenerator</code>)：负责生成模拟信号（正弦波、方波、AM调制）</li>
+<li><strong>数据管理层</strong> (<code>CurveManager</code>、<code>Downsampler</code>、<code>CsvWriter</code>)：处理数据存储、降采样和持久化</li>
+<li><strong>视图层</strong> (Webview/uPlot)：实现图表渲染、交互和分组管理</li>
+</ol>
+<p><strong>总体评价</strong>：代码结构清晰，模块职责分离良好，实现了完整的信号采集→存储→可视化流程。LTTB降采样算法实现正确，UI交互设计合理（支持分组、缩放、拖拽）。但存在若干类型安全、内存管理和资源泄漏问题需关注。</p>
+<hr/>
+<h5 id="heading-21">工作量评估</h5>
+<ul>
+<li><strong>代码规模</strong>：约600行核心业务代码 + 文档</li>
+<li><strong>模块完整性</strong>：信号生成器✓ 曲线管理✓ 降采样✓ CSV导出✓ UI图表✓ 交互插件✓</li>
+<li><strong>实现难度</strong>：中等。LTTB算法、uPlot多图表同步、视口裁剪有一定技术复杂度</li>
+</ul>
+<hr/>
+<h5 id="heading-22">代码质量评价</h5>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>评分</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>类型安全</td>
+<td>🟡 中等</td>
+<td>大量使用<code>any</code>，如<code>params: any</code>，<code>seriesDef: any[]</code></td>
+</tr>
+<tr>
+<td>错误处理</td>
+<td>🟡 中等</td>
+<td>大部分模块缺少异常捕获和边界检查</td>
+</tr>
+<tr>
+<td>内存管理</td>
+<td>🟡 中等</td>
+<td>预分配大数组但缺少释放机制</td>
+</tr>
+<tr>
+<td>可维护性</td>
+<td>🟢 良好</td>
+<td>模块划分清晰，注释充分</td>
+</tr>
+<tr>
+<td>性能意识</td>
+<td>🟢 良好</td>
+<td>使用Float64Array、二分查找、DocumentFragment</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h5 id="heading-23">详细问题列表</h5>
+<h6 id="---csvwriter">##### 🔴 严重: CsvWriter资源泄漏风险</h6>
+<p><strong>文件</strong>: <code>src/data/CsvWriter.ts</code></p>
+<p><strong>问题</strong>: 文件流在使用后未确保关闭，存在资源泄漏风险。</p>
+<pre class="chroma"><span class="c1">// 当前代码缺少closeAll和错误处理
+</span><span class="c1"></span><span class="nx">close</span><span class="p">(</span><span class="nx">channelId</span>: <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+  <span class="kr">const</span> <span class="nx">state</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nx">_writers</span><span class="p">.</span><span class="kr">get</span><span class="p">(</span><span class="nx">channelId</span><span class="p">);</span>
+  <span class="k">if</span> <span class="p">(</span><span class="nx">state</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">this</span><span class="p">.</span><span class="nx">closeWriter</span><span class="p">(</span><span class="nx">state</span><span class="p">);</span>
+    <span class="k">this</span><span class="p">.</span><span class="nx">_writers</span><span class="p">.</span><span class="k">delete</span><span class="p">(</span><span class="nx">channelId</span><span class="p">);</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// 问题1: 缺少批量关闭方法，进程退出时可能未刷新缓冲区
+</span><span class="c1">// 问题2: stream.end()是异步的，未等待完成
+</span><span class="c1">// 问题3: 没有错误处理，write失败会导致数据丢失
+</span></pre><p><strong>改进建议</strong>:</p>
+<pre class="chroma"><span class="kr">async</span> <span class="nx">closeAll</span><span class="p">()</span><span class="o">:</span> <span class="nx">Promise</span><span class="p">&lt;</span><span class="nt">void</span><span class="p">&gt;</span> <span class="p">{</span>
+  <span class="kr">const</span> <span class="nx">closePromises</span> <span class="o">=</span> <span class="nb">Array</span><span class="p">.</span><span class="kr">from</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">_writers</span><span class="p">.</span><span class="nx">values</span><span class="p">()).</span><span class="nx">map</span><span class="p">(</span><span class="kr">async</span> <span class="p">(</span><span class="nx">state</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
+    <span class="k">this</span><span class="p">.</span><span class="nx">flush</span><span class="p">(</span><span class="nx">state</span><span class="p">);</span>
+    <span class="k">return</span> <span class="k">new</span> <span class="nx">Promise</span><span class="p">&lt;</span><span class="nt">void</span><span class="p">&gt;((</span><span class="nx">resolve</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
+      <span class="nx">state</span><span class="p">.</span><span class="nx">stream</span><span class="p">.</span><span class="nx">end</span><span class="p">(()</span> <span class="o">=&gt;</span> <span class="nx">resolve</span><span class="p">());</span>
+    <span class="p">});</span>
+  <span class="p">});</span>
+  <span class="k">await</span> <span class="nx">Promise</span><span class="p">.</span><span class="nx">all</span><span class="p">(</span><span class="nx">closePromises</span><span class="p">);</span>
+  <span class="k">this</span><span class="p">.</span><span class="nx">_writers</span><span class="p">.</span><span class="nx">clear</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="nx">write</span><span class="p">(</span><span class="nx">channelId</span>: <span class="kt">string</span><span class="p">,</span> <span class="nx">timestamp</span>: <span class="kt">number</span><span class="p">,</span> <span class="nx">value</span>: <span class="kt">number</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+  <span class="k">try</span> <span class="p">{</span>
+    <span class="c1">// ... 现有逻辑
+</span><span class="c1"></span>  <span class="p">}</span> <span class="k">catch</span> <span class="p">(</span><span class="nx">err</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">&#39;[CsvWriter] Write failed:&#39;</span><span class="p">,</span> <span class="nx">err</span><span class="p">);</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</pre><hr/>
+<h6 id="---curvemanager">##### 🟡 中等: CurveManager内存预分配过大</h6>
+<p><strong>文件</strong>: <code>src/data/CurveManager.ts</code></p>
+<p><strong>问题</strong>: <code>INITIAL_CAPACITY = 1000000</code> 每个通道预分配1600万字节（8字节×2×100万），若同时有8个通道，仅初始化就占用128MB。</p>
+<pre class="chroma"><span class="kr">private</span> <span class="kr">readonly</span> <span class="nx">INITIAL_CAPACITY</span> <span class="o">=</span> <span class="mi">1000000</span><span class="p">;</span> <span class="c1">// 每个通道
+</span><span class="c1"></span>
+<span class="c1">// 改进建议：使用延迟分配 + 较小初始容量
+</span><span class="c1"></span><span class="kr">private</span> <span class="kr">readonly</span> <span class="nx">INITIAL_CAPACITY</span> <span class="o">=</span> <span class="mi">10000</span><span class="p">;</span> <span class="c1">// 先分配1万点，约160KB
+</span><span class="c1"></span><span class="kr">private</span> <span class="kr">readonly</span> <span class="nx">GROWTH_FACTOR</span> <span class="o">=</span> <span class="mf">1.5</span><span class="p">;</span> <span class="c1">// 使用1.5倍增长而非2倍
+</span></pre><hr/>
+<h6 id="---signalgenerator">##### 🟡 中等: SignalGenerator回调未检查空值</h6>
+<p><strong>文件</strong>: <code>src/datasource/SignalGenerator.ts</code></p>
+<p><strong>问题</strong>: <code>_dataCallback</code>可能在未设置时被调用，导致运行时错误。</p>
+<pre class="chroma"><span class="c1">// 第21行
+</span><span class="c1"></span><span class="k">this</span><span class="p">.</span><span class="nx">_dataCallback</span><span class="o">?</span><span class="p">.(</span><span class="nx">channelId</span><span class="p">,</span> <span class="nx">elapsed</span><span class="p">,</span> <span class="nx">value</span><span class="p">);</span>
+
+<span class="c1">// 问题：虽然使用了?.，但调用频率100Hz，若回调为null会产生大量无意义计算
+</span><span class="c1">// 改进：start时检查回调
+</span><span class="c1"></span><span class="nx">start</span><span class="p">()</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+  <span class="k">if</span> <span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">_running</span><span class="p">)</span> <span class="k">return</span><span class="p">;</span>
+  <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="k">this</span><span class="p">.</span><span class="nx">_dataCallback</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nx">warn</span><span class="p">(</span><span class="s1">&#39;[SignalGenerator] start() called without data callback&#39;</span><span class="p">);</span>
+    <span class="k">return</span><span class="p">;</span>
+  <span class="p">}</span>
+  <span class="k">this</span><span class="p">.</span><span class="nx">_running</span> <span class="o">=</span> <span class="kc">true</span><span class="p">;</span>
+  <span class="c1">// ...
+</span><span class="c1"></span><span class="p">}</span>
+</pre><hr/>
+<h6 id="---squaresignal">##### 🟡 中等: SquareSignal周期计算错误</h6>
+<p><strong>文件</strong>: <code>src/datasource/signals/SquareSignal.ts</code></p>
+<p><strong>问题</strong>: 周期计算未考虑freq单位，且方波输出缺少offset参数支持。</p>
+<pre class="chroma"><span class="c1">// 当前实现
+</span><span class="c1"></span><span class="kr">const</span> <span class="nx">period</span> <span class="o">=</span> <span class="mi">1000</span> <span class="o">/</span> <span class="nx">freq</span><span class="p">;</span> <span class="c1">// 假设freq单位为Hz，但注释未说明
+</span><span class="c1"></span>
+<span class="c1">// 改进：明确参数语义
+</span><span class="c1"></span><span class="nx">generate</span><span class="p">(</span><span class="nx">t</span>: <span class="kt">number</span><span class="p">,</span> <span class="nx">params</span>: <span class="kt">any</span><span class="p">)</span><span class="o">:</span> <span class="kt">number</span> <span class="p">{</span>
+  <span class="kr">const</span> <span class="nx">freq</span> <span class="o">=</span> <span class="nx">params</span><span class="p">.</span><span class="nx">frequency</span> <span class="o">||</span> <span class="mi">1</span><span class="p">;</span>  <span class="c1">// 单位: Hz
+</span><span class="c1"></span>  <span class="kr">const</span> <span class="nx">amp</span> <span class="o">=</span> <span class="nx">params</span><span class="p">.</span><span class="nx">amplitude</span> <span class="o">||</span> <span class="mi">1</span><span class="p">;</span>
+  <span class="kr">const</span> <span class="nx">duty</span> <span class="o">=</span> <span class="p">(</span><span class="nx">params</span><span class="p">.</span><span class="nx">dutyCycle</span> <span class="o">||</span> <span class="mi">50</span><span class="p">)</span> <span class="o">/</span> <span class="mi">100</span><span class="p">;</span>
+  <span class="kr">const</span> <span class="nx">offset</span> <span class="o">=</span> <span class="nx">params</span><span class="p">.</span><span class="nx">offset</span> <span class="o">||</span> <span class="mi">0</span><span class="p">;</span>   <span class="c1">// 添加offset支持
+</span><span class="c1"></span>  
+  <span class="kr">const</span> <span class="nx">period</span> <span class="o">=</span> <span class="mi">1000</span> <span class="o">/</span> <span class="nx">freq</span><span class="p">;</span> <span class="c1">// ms
+</span><span class="c1"></span>  <span class="kr">const</span> <span class="nx">phase</span> <span class="o">=</span> <span class="p">(</span><span class="nx">t</span> <span class="o">%</span> <span class="nx">period</span><span class="p">)</span> <span class="o">/</span> <span class="nx">period</span><span class="p">;</span>
+  
+  <span class="k">return</span> <span class="p">(</span><span class="nx">phase</span> <span class="o">&lt;</span> <span class="nx">duty</span> <span class="o">?</span> <span class="nx">amp</span> <span class="o">:</span> <span class="o">-</span><span class="nx">amp</span><span class="p">)</span> <span class="o">+</span> <span class="nx">offset</span><span class="p">;</span>
+<span class="p">}</span>
+</pre><hr/>
+<h6 id="---downsampler">##### 🟡 中等: Downsampler二分查找边界问题</h6>
+<p><strong>文件</strong>: <code>src/data/Downsampler.ts</code></p>
+<p><strong>问题</strong>: <code>binarySearch</code>返回-1时的处理在<code>downsampleWithViewport</code>中被掩盖。</p>
+<pre class="chroma"><span class="c1">// 当前实现
+</span><span class="c1"></span><span class="kr">private</span> <span class="kr">static</span> <span class="nx">binarySearch</span><span class="p">(</span><span class="nx">arr</span>: <span class="kt">Float64Array</span><span class="p">,</span> <span class="nx">target</span>: <span class="kt">number</span><span class="p">)</span><span class="o">:</span> <span class="kt">number</span> <span class="p">{</span>
+  <span class="c1">// ...
+</span><span class="c1"></span>  <span class="k">return</span> <span class="nb">Math</span><span class="p">.</span><span class="nx">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nx">left</span> <span class="o">-</span> <span class="mi">1</span><span class="p">);</span> <span class="c1">// 至少返回0
+</span><span class="c1"></span><span class="p">}</span>
+
+<span class="c1">// 但在downsampleWithViewport中使用时
+</span><span class="c1"></span><span class="kr">const</span> <span class="nx">startIdx</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nx">binarySearch</span><span class="p">(</span><span class="nx">timestamps</span><span class="p">,</span> <span class="nx">xMin</span><span class="p">);</span>
+<span class="c1">// 问题：当xMin小于最小时间戳时，返回0是正确的
+</span><span class="c1">// 但当xMin大于最大时间戳时，也返回arr.length-1，可能导致空数组问题
+</span><span class="c1"></span>
+<span class="c1">// 改进：
+</span><span class="c1"></span><span class="kr">const</span> <span class="nx">startIdx</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nx">binarySearch</span><span class="p">(</span><span class="nx">timestamps</span><span class="p">,</span> <span class="nx">xMin</span><span class="p">);</span>
+<span class="kr">const</span> <span class="nx">endIdx</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nx">binarySearch</span><span class="p">(</span><span class="nx">timestamps</span><span class="p">,</span> <span class="nx">xMax</span><span class="p">);</span>
+<span class="k">if</span> <span class="p">(</span><span class="nx">startIdx</span> <span class="o">&gt;=</span> <span class="nx">timestamps</span><span class="p">.</span><span class="nx">length</span> <span class="o">||</span> <span class="nx">endIdx</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
+  <span class="k">return</span> <span class="p">{</span> <span class="nx">timestamps</span><span class="o">:</span> <span class="p">[],</span> <span class="nx">values</span><span class="o">:</span> <span class="p">[]</span> <span class="p">};</span>
+<span class="p">}</span>
+</pre><hr/>
+<h6 id="---webview">##### 🟢 轻微: Webview全局变量污染</h6>
+<p><strong>文件</strong>: <code>webview/main.ts</code></p>
+<p><strong>问题</strong>: 大量全局变量（如<code>_dragStartX</code>, <code>_dragStartY</code>, <code>_hoveredChartIdx</code>）易导致命名冲突。</p>
+<pre class="chroma"><span class="c1">// 当前实现
+</span><span class="c1"></span><span class="kd">let</span> <span class="nx">_dragOverEl</span>: <span class="kt">HTMLElement</span> <span class="o">|</span> <span class="kc">null</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+<span class="kd">let</span> <span class="nx">_dragStartX</span>: <span class="kt">number</span> <span class="o">|</span> <span class="kc">null</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+<span class="kd">let</span> <span class="nx">_dragStartY</span>: <span class="kt">number</span> <span class="o">|</span> <span class="kc">null</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+<span class="kd">let</span> <span class="nx">_hoveredChartIdx</span>: <span class="kt">number</span> <span class="o">|</span> <span class="kc">null</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+
+<span class="c1">// 改进：使用IIFE或类封装
+</span><span class="c1"></span><span class="kr">const</span> <span class="nx">TraceViewerUI</span> <span class="o">=</span> <span class="p">(()</span> <span class="o">=&gt;</span> <span class="p">{</span>
+  <span class="kd">let</span> <span class="nx">_dragOverEl</span>: <span class="kt">HTMLElement</span> <span class="o">|</span> <span class="kc">null</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+  <span class="c1">// ...
+</span><span class="c1"></span>  <span class="k">return</span> <span class="p">{</span> <span class="cm">/* 导出接口 */</span> <span class="p">};</span>
+<span class="p">})();</span>
+</pre><hr/>
+<h6 id="---any">##### 🟢 轻微: 缺少类型定义的any使用</h6>
+<p><strong>文件</strong>: 多处</p>
+<p><strong>问题</strong>: 大量使用<code>any</code>类型，降低了类型安全性。</p>
+<pre class="chroma"><span class="c1">// 当前
+</span><span class="c1"></span><span class="nx">generate</span><span class="p">(</span><span class="nx">t</span>: <span class="kt">number</span><span class="p">,</span> <span class="nx">params</span>: <span class="kt">any</span><span class="p">)</span><span class="o">:</span> <span class="kt">number</span>
+
+<span class="c1">// 改进：定义接口
+</span><span class="c1"></span><span class="kr">interface</span> <span class="nx">SignalParams</span> <span class="p">{</span>
+  <span class="nx">frequency?</span>: <span class="kt">number</span><span class="p">;</span>
+  <span class="nx">amplitude?</span>: <span class="kt">number</span><span class="p">;</span>
+  <span class="nx">phase?</span>: <span class="kt">number</span><span class="p">;</span>
+  <span class="nx">offset?</span>: <span class="kt">number</span><span class="p">;</span>
+  <span class="c1">// ... 信号特定参数
+</span><span class="c1"></span><span class="p">}</span>
+
+<span class="nx">generate</span><span class="p">(</span><span class="nx">t</span>: <span class="kt">number</span><span class="p">,</span> <span class="nx">params</span>: <span class="kt">SignalParams</span><span class="p">)</span><span class="o">:</span> <span class="kt">number</span>
+</pre><hr/>
+<h6 id="---chart">##### 🟢 轻微: Chart初始化重复计算</h6>
+<p><strong>文件</strong>: <code>webview/main.ts</code></p>
+<p><strong>问题</strong>: 每次<code>initSubCharts</code>都销毁重建图表，切换通道时性能较差。</p>
+<pre class="chroma"><span class="c1">// 当前实现
+</span><span class="c1"></span><span class="nx">subCharts</span><span class="p">.</span><span class="nx">forEach</span><span class="p">((</span><span class="nx">sc</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="nx">sc</span><span class="p">.</span><span class="nx">destroy</span><span class="p">());</span>
+<span class="nx">subCharts</span> <span class="o">=</span> <span class="p">[];</span>
+
+<span class="c1">// 改进：考虑增量更新或缓存机制
+</span><span class="c1"></span><span class="kd">function</span> <span class="nx">updateChartData() {</span>
+  <span class="c1">// 只更新数据，不重建图表
+</span><span class="c1"></span><span class="p">}</span>
+</pre><hr/>
+<h5 id="heading-24">整体改进建议</h5>
+<ol>
+<li><strong>类型安全</strong>：为所有接口参数定义具体类型，替换<code>any</code></li>
+<li><strong>资源管理</strong>：为<code>CsvWriter</code>添加<code>closeAll()</code>方法，在扩展停用时调用</li>
+<li><strong>内存优化</strong>：减小<code>INITIAL_CAPACITY</code>，实现延迟加载</li>
+<li><strong>错误处理</strong>：为所有IO操作添加try-catch和重试机制</li>
+<li><strong>代码封装</strong>：将Webview全局变量封装到IIFE或命名空间</li>
+<li><strong>性能监控</strong>：添加关键路径的性能日志（如降采样耗时、渲染帧率）</li>
+</ol>
+<hr/>
+<h5 id="heading-25">总结性评价</h5>
+<p>本项目代码整体质量良好，架构清晰，实现了示波器数据采集可视化的核心功能。LTTB降采样算法和uPlot多图表同步是技术亮点。<strong>主要问题集中在资源管理（CSV流关闭）和类型安全（any滥用）</strong>，建议优先修复以避免生产环境下的数据丢失风险。代码注释充分，便于后续维护。</p>
+<hr/>
+<h4 id="-docdevunitrace-03-md">文件: doc/DevUniTrace-第一次迭代/03-技术设计.md</h4>
+<h5 id="heading-26">功能与架构概述</h5>
+<p>这是一个名为 <strong>DevUniTrace</strong> 的 VSCode 扩展项目，用于时序数据的实时可视化示波器。项目采用 <strong>Extension Host + Webview</strong> 的双层架构，通过 <code>postMessage</code> 进行双向通信。</p>
+<p><strong>核心功能</strong>：</p>
+<ul>
+<li>信号生成：内置6种信号类型（正弦、方波、三角波等）</li>
+<li>数据存储：使用 <code>Float64Array</code> 连续内存存储时序数据</li>
+<li>降采样：采用 LTTB 算法将百万级数据点压缩至千级</li>
+<li>可视化：基于 uPlot 的高性能图表，支持分组/未分组模式</li>
+<li>CSV导出：实时写入，支持自动分片</li>
+</ul>
+<p><strong>总体评价</strong>：设计文档结构完整，技术选型合理，架构清晰。但在错误处理、并发安全、内存管理、扩展性设计等方面存在较多设计缺陷，需要补充详细设计。</p>
+<hr/>
+<h5 id="heading-27">工作量评估</h5>
+<p>文档篇幅约 800 行，涵盖 13 个章节，包含架构图、数据流图、接口定义、核心算法实现等内容。</p>
+<ul>
+<li><strong>文档结构</strong>：⭐⭐⭐⭐⭐ 完整且系统化</li>
+<li><strong>技术深度</strong>：⭐⭐⭐⭐ 核心算法有实现细节，但部分模块设计较浅</li>
+<li><strong>工作量</strong>：约 2-3 人日的设计文档编写</li>
+</ul>
+<hr/>
+<h5 id="heading-28">代码质量评价</h5>
+<p>由于审查对象是技术设计文档而非实现代码，此处评估设计文档本身的质量：</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>评分</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>完整性</td>
+<td>⭐⭐⭐⭐</td>
+<td>核心模块均有涉及，但错误处理、边界情况描述不足</td>
+</tr>
+<tr>
+<td>准确性</td>
+<td>⭐⭐⭐</td>
+<td>LTTB 算法实现存在精度问题（见下方详细问题）</td>
+</tr>
+<tr>
+<td>可维护性</td>
+<td>⭐⭐⭐</td>
+<td>Webview 使用大量全局变量，缺乏状态管理设计</td>
+</tr>
+<tr>
+<td>可扩展性</td>
+<td>⭐⭐⭐</td>
+<td>接口定义较简单，扩展机制较粗糙</td>
+</tr>
+<tr>
+<td>安全性</td>
+<td>⭐⭐</td>
+<td>安全考虑章节内容较空泛，缺乏具体措施</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h5 id="heading-29">详细问题列表</h5>
+<h6 id="---lttb-">##### 🔴 严重: LTTB 算法实现存在精度缺陷</h6>
+<p><strong>问题</strong>：
+文档中的 LTTB 实现使用了 <code>Math.abs</code> 计算三角形面积，但标准算法应该比较<strong>平方距离</strong>而非面积，以避免开方运算带来的精度损失和性能开销。</p>
+<p><strong>涉及文件</strong>：</p>
+<ul>
+<li>文档第 7.1 节 “LTTB降采样算法”</li>
+</ul>
+<p><strong>原因</strong>：</p>
+<pre class="chroma"><span class="c1">// 当前实现（第7.1节）
+</span><span class="c1"></span><span class="kr">const</span> <span class="nx">area</span> <span class="o">=</span> <span class="nb">Math</span><span class="p">.</span><span class="nx">abs</span><span class="p">(</span>
+  <span class="p">(</span><span class="nx">pointAX</span> <span class="o">-</span> <span class="nx">avgX</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="nx">values</span><span class="p">[</span><span class="nx">j</span><span class="p">]</span> <span class="o">-</span> <span class="nx">pointAY</span><span class="p">)</span> <span class="o">-</span>
+  <span class="p">(</span><span class="nx">pointAX</span> <span class="o">-</span> <span class="nx">timestamps</span><span class="p">[</span><span class="nx">j</span><span class="p">])</span> <span class="o">*</span> <span class="p">(</span><span class="nx">avgY</span> <span class="o">-</span> <span class="nx">pointAY</span><span class="p">)</span>
+<span class="p">)</span> <span class="o">*</span> <span class="mf">0.5</span><span class="p">;</span>
+</pre><p>标准 LTTB 算法使用以下公式（比较面积的平方）：</p>
+<pre class="chroma"><span class="c1">// 标准实现应该使用
+</span><span class="c1"></span><span class="kr">const</span> <span class="nx">area</span> <span class="o">=</span> <span class="p">(</span><span class="nx">pointAX</span> <span class="o">-</span> <span class="nx">avgX</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="nx">values</span><span class="p">[</span><span class="nx">j</span><span class="p">]</span> <span class="o">-</span> <span class="nx">pointAY</span><span class="p">)</span> <span class="o">-</span> 
+             <span class="p">(</span><span class="nx">pointAX</span> <span class="o">-</span> <span class="nx">timestamps</span><span class="p">[</span><span class="nx">j</span><span class="p">])</span> <span class="o">*</span> <span class="p">(</span><span class="nx">avgY</span> <span class="o">-</span> <span class="nx">pointAY</span><span class="p">);</span>
+<span class="c1">// 比较 area^2 而非直接用 area
+</span></pre><p><strong>改进建议</strong>：</p>
+<ol>
+<li>修改面积计算逻辑，使用两点间距离平方代替三角形面积</li>
+<li>添加对 <code>NaN</code>、<code>Infinity</code>、<code>undefined</code> 异常值的处理</li>
+<li>补充边界条件测试用例</li>
+</ol>
+<p><strong>优化后的代码示例</strong>：</p>
+<pre class="chroma"><span class="kd">function</span> <span class="nx">lttb</span><span class="p">(</span>
+  <span class="nx">timestamps</span>: <span class="kt">Float64Array</span><span class="p">,</span>
+  <span class="nx">values</span>: <span class="kt">Float64Array</span><span class="p">,</span>
+  <span class="nx">threshold</span>: <span class="kt">number</span>
+<span class="p">)</span><span class="o">:</span> <span class="p">{</span> <span class="nx">timestamps</span>: <span class="kt">number</span><span class="p">[],</span> <span class="nx">values</span>: <span class="kt">number</span><span class="p">[]</span> <span class="p">}</span> <span class="p">{</span>
+  <span class="kr">const</span> <span class="nx">dataLength</span> <span class="o">=</span> <span class="nx">timestamps</span><span class="p">.</span><span class="nx">length</span><span class="p">;</span>
+  <span class="k">if</span> <span class="p">(</span><span class="nx">dataLength</span> <span class="o">&lt;=</span> <span class="nx">threshold</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">return</span> <span class="p">{</span> 
+      <span class="nx">timestamps</span>: <span class="kt">Array.from</span><span class="p">(</span><span class="nx">timestamps</span><span class="p">),</span> 
+      <span class="nx">values</span>: <span class="kt">Array.from</span><span class="p">(</span><span class="nx">values</span><span class="p">)</span> 
+    <span class="p">};</span>
+  <span class="p">}</span>
+
+  <span class="c1">// 过滤异常值
+</span><span class="c1"></span>  <span class="kr">const</span> <span class="nx">validIndices</span>: <span class="kt">number</span><span class="p">[]</span> <span class="o">=</span> <span class="p">[];</span>
+  <span class="k">for</span> <span class="p">(</span><span class="kd">let</span> <span class="nx">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">i</span> <span class="o">&lt;</span> <span class="nx">dataLength</span><span class="p">;</span> <span class="nx">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nb">isFinite</span><span class="p">(</span><span class="nx">timestamps</span><span class="p">[</span><span class="nx">i</span><span class="p">])</span> <span class="o">&amp;&amp;</span> <span class="nb">isFinite</span><span class="p">(</span><span class="nx">values</span><span class="p">[</span><span class="nx">i</span><span class="p">]))</span> <span class="p">{</span>
+      <span class="nx">validIndices</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="nx">i</span><span class="p">);</span>
+    <span class="p">}</span>
+  <span class="p">}</span>
+  
+  <span class="c1">// 如果过滤后数据不足，直接返回
+</span><span class="c1"></span>  <span class="k">if</span> <span class="p">(</span><span class="nx">validIndices</span><span class="p">.</span><span class="nx">length</span> <span class="o">&lt;=</span> <span class="nx">threshold</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">return</span> <span class="p">{</span>
+      <span class="nx">timestamps</span>: <span class="kt">validIndices.map</span><span class="p">(</span><span class="nx">i</span> <span class="o">=&gt;</span> <span class="nx">timestamps</span><span class="p">[</span><span class="nx">i</span><span class="p">]),</span>
+      <span class="nx">values</span>: <span class="kt">validIndices.map</span><span class="p">(</span><span class="nx">i</span> <span class="o">=&gt;</span> <span class="nx">values</span><span class="p">[</span><span class="nx">i</span><span class="p">])</span>
+    <span class="p">};</span>
+  <span class="p">}</span>
+
+  <span class="kr">const</span> <span class="nx">sampledTimestamps</span>: <span class="kt">number</span><span class="p">[]</span> <span class="o">=</span> <span class="p">[</span><span class="nx">timestamps</span><span class="p">[</span><span class="nx">validIndices</span><span class="p">[</span><span class="mi">0</span><span class="p">]]];</span>
+  <span class="kr">const</span> <span class="nx">sampledValues</span>: <span class="kt">number</span><span class="p">[]</span> <span class="o">=</span> <span class="p">[</span><span class="nx">values</span><span class="p">[</span><span class="nx">validIndices</span><span class="p">[</span><span class="mi">0</span><span class="p">]]];</span>
+
+  <span class="kr">const</span> <span class="nx">bucketSize</span> <span class="o">=</span> <span class="p">(</span><span class="nx">validIndices</span><span class="p">.</span><span class="nx">length</span> <span class="o">-</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="nx">threshold</span> <span class="o">-</span> <span class="mi">2</span><span class="p">);</span>
+  <span class="kd">let</span> <span class="nx">a</span> <span class="o">=</span> <span class="nx">validIndices</span><span class="p">[</span><span class="mi">0</span><span class="p">];</span>
+
+  <span class="c1">// 继续实现标准 LTTB 算法...
+</span><span class="c1"></span>  <span class="c1">// 使用距离平方而非面积比较
+</span><span class="c1"></span><span class="p">}</span>
+</pre><hr/>
+<h6 id="---webview-">##### 🔴 严重: Webview 状态管理使用大量全局变量，缺乏状态隔离</h6>
+<p><strong>问题</strong>：
+文档第 8.2 节显示 Webview 使用了约 20+ 个全局变量存储状态，没有任何封装。这种设计在多人协作和功能扩展时极易导致：</p>
+<ul>
+<li>命名冲突</li>
+<li>状态意外修改</li>
+<li>难以调试和测试</li>
+</ul>
+<p><strong>涉及文件</strong>：</p>
+<ul>
+<li>文档第 8.2 节 “Webview状态”</li>
+</ul>
+<p><strong>原因</strong>：</p>
+<pre class="chroma"><span class="c1">// 当前设计（全局变量）
+</span><span class="c1"></span><span class="kd">let</span> <span class="nx">channels</span>: <span class="kt">ChannelState</span><span class="p">[]</span> <span class="o">=</span> <span class="p">[];</span>
+<span class="kd">let</span> <span class="nx">channelCounter</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+<span class="kd">let</span> <span class="nx">curveGroups</span>: <span class="kt">CurveGroup</span><span class="p">[]</span> <span class="o">=</span> <span class="p">[];</span>
+<span class="kd">let</span> <span class="nx">groupCounter</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+<span class="kd">let</span> <span class="nx">hiddenChannelIds</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Set</span><span class="p">&lt;</span><span class="nt">string</span><span class="p">&gt;();</span>
+<span class="kd">let</span> <span class="nx">subCharts</span>: <span class="kt">any</span><span class="p">[]</span> <span class="o">=</span> <span class="p">[];</span>
+<span class="kd">let</span> <span class="nx">_currentSlots</span>: <span class="kt">ChartSlot</span><span class="p">[]</span> <span class="o">=</span> <span class="p">[];</span>
+<span class="kd">let</span> <span class="nx">autoScrollEnabled</span> <span class="o">=</span> <span class="kc">true</span><span class="p">;</span>
+<span class="c1">// ... 共约 20 个全局变量
+</span></pre><p><strong>改进建议</strong>：</p>
+<ol>
+<li>使用 TypeScript 类或模块模式封装状态</li>
+<li>考虑引入轻量级状态管理方案（如 PubSub 模式）</li>
+<li>区分 UI 状态和业务状态</li>
+</ol>
+<p><strong>优化后的代码示例</strong>：</p>
+<pre class="chroma"><span class="c1">// 状态管理器
+</span><span class="c1"></span><span class="kr">class</span> <span class="nx">ViewStateManager</span> <span class="p">{</span>
+  <span class="kr">private</span> <span class="nx">_state</span>: <span class="kt">ViewState</span><span class="p">;</span>
+  <span class="kr">private</span> <span class="nx">_listeners</span>: <span class="kt">Map</span><span class="p">&lt;</span><span class="nt">keyof</span> <span class="na">ViewState</span><span class="err">,</span> <span class="na">Set</span><span class="err">&lt;()</span> <span class="err">=</span><span class="p">&gt;</span> <span class="k">void</span><span class="o">&gt;&gt;</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Map</span><span class="p">();</span>
+
+  <span class="kr">constructor</span><span class="p">()</span> <span class="p">{</span>
+    <span class="k">this</span><span class="p">.</span><span class="nx">_state</span> <span class="o">=</span> <span class="p">{</span>
+      <span class="nx">channels</span><span class="o">:</span> <span class="p">[],</span>
+      <span class="nx">channelCounter</span>: <span class="kt">0</span><span class="p">,</span>
+      <span class="nx">curveGroups</span><span class="o">:</span> <span class="p">[],</span>
+      <span class="nx">groupCounter</span>: <span class="kt">0</span><span class="p">,</span>
+      <span class="nx">hiddenChannelIds</span>: <span class="kt">new</span> <span class="nx">Set</span><span class="p">(),</span>
+      <span class="nx">subCharts</span><span class="o">:</span> <span class="p">[],</span>
+      <span class="nx">currentSlots</span><span class="o">:</span> <span class="p">[],</span>
+      <span class="nx">viewport</span><span class="o">:</span> <span class="p">{</span> <span class="nx">autoScroll</span>: <span class="kt">true</span><span class="p">,</span> <span class="nx">spanMs</span>: <span class="kt">5000</span> <span class="p">}</span>
+    <span class="p">};</span>
+  <span class="p">}</span>
+
+  <span class="kr">get</span><span class="p">&lt;</span><span class="nt">K</span> <span class="na">extends</span> <span class="na">keyof</span> <span class="na">ViewState</span><span class="p">&gt;(</span><span class="nx">key</span>: <span class="kt">K</span><span class="p">)</span><span class="o">:</span> <span class="nx">ViewState</span><span class="p">[</span><span class="nx">K</span><span class="p">]</span> <span class="p">{</span>
+    <span class="k">return</span> <span class="k">this</span><span class="p">.</span><span class="nx">_state</span><span class="p">[</span><span class="nx">key</span><span class="p">];</span>
+  <span class="p">}</span>
+
+  <span class="kr">set</span><span class="p">&lt;</span><span class="nt">K</span> <span class="na">extends</span> <span class="na">keyof</span> <span class="na">ViewState</span><span class="p">&gt;(</span><span class="nx">key</span>: <span class="kt">K</span><span class="p">,</span> <span class="nx">value</span>: <span class="kt">ViewState</span><span class="p">[</span><span class="nx">K</span><span class="p">])</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+    <span class="kr">const</span> <span class="nx">oldValue</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nx">_state</span><span class="p">[</span><span class="nx">key</span><span class="p">];</span>
+    <span class="k">this</span><span class="p">.</span><span class="nx">_state</span><span class="p">[</span><span class="nx">key</span><span class="p">]</span> <span class="o">=</span> <span class="nx">value</span><span class="p">;</span>
+    <span class="k">this</span><span class="p">.</span><span class="nx">_notify</span><span class="p">(</span><span class="nx">key</span><span class="p">,</span> <span class="nx">oldValue</span><span class="p">,</span> <span class="nx">value</span><span class="p">);</span>
+  <span class="p">}</span>
+
+  <span class="kr">private</span> <span class="nx">_notify</span><span class="p">&lt;</span><span class="nt">K</span> <span class="na">extends</span> <span class="na">keyof</span> <span class="na">ViewState</span><span class="p">&gt;(</span>
+    <span class="nx">key</span>: <span class="kt">K</span><span class="p">,</span> 
+    <span class="nx">oldValue</span>: <span class="kt">ViewState</span><span class="p">[</span><span class="nx">K</span><span class="p">],</span> 
+    <span class="nx">newValue</span>: <span class="kt">ViewState</span><span class="p">[</span><span class="nx">K</span><span class="p">]</span>
+  <span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+    <span class="kr">const</span> <span class="nx">listeners</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nx">_listeners</span><span class="p">.</span><span class="kr">get</span><span class="p">(</span><span class="nx">key</span><span class="p">);</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nx">listeners</span><span class="p">)</span> <span class="p">{</span>
+      <span class="nx">listeners</span><span class="p">.</span><span class="nx">forEach</span><span class="p">(</span><span class="nx">cb</span> <span class="o">=&gt;</span> <span class="nx">cb</span><span class="p">());</span>
+    <span class="p">}</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// 单例实例
+</span><span class="c1"></span><span class="kr">export</span> <span class="kr">const</span> <span class="nx">viewState</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">ViewStateManager</span><span class="p">();</span>
+</pre><hr/>
+<h6 id="---csv-">##### 🟡 中等: CSV 写入器缺少文件句柄管理和资源释放设计</h6>
+<p><strong>问题</strong>：
+文档第 3.4 节描述了 CsvWriter 的缓冲写入和自动分片设计，但未明确说明：</p>
+<ul>
+<li>文件句柄何时释放</li>
+<li>异常情况下的资源清理</li>
+<li>缓冲数据未刷盘时的数据丢失风险</li>
+</ul>
+<p><strong>涉及文件</strong>：</p>
+<ul>
+<li>文档第 3.4 节 “CSV写入器”</li>
+<li>文档第 10.1 节 “数据层错误”</li>
+</ul>
+<p><strong>原因</strong>：</p>
+<pre class="chroma"><span class="kr">class</span> <span class="nx">CsvWriter</span> <span class="p">{</span>
+  <span class="kr">private</span> <span class="nx">_writers</span>: <span class="kt">Map</span><span class="p">&lt;</span><span class="nt">string</span><span class="err">,</span> <span class="p">{</span>
+    <span class="na">stream</span><span class="err">:</span> <span class="na">WriteStream</span><span class="err">;</span>
+    <span class="na">rowCount</span><span class="err">:</span> <span class="na">number</span><span class="err">;</span>
+    <span class="na">partNumber</span><span class="err">:</span> <span class="na">number</span><span class="err">;</span>
+  <span class="p">}&gt;;</span>
+  
+  <span class="c1">// 缺少：
+</span><span class="c1"></span>  <span class="c1">// - closeAll() 方法
+</span><span class="c1"></span>  <span class="c1">// - flush() 刷新缓冲
+</span><span class="c1"></span>  <span class="c1">// - 异常时的资源清理
+</span><span class="c1"></span>  <span class="c1">// - 进程退出时的钩子
+</span><span class="c1"></span><span class="p">}</span>
+</pre><p><strong>改进建议</strong>：</p>
+<ol>
+<li>实现 <code>flush()</code> 方法，定期刷新缓冲区</li>
+<li>添加 <code>closeAll()</code> 方法，在 extension deactivate 时调用</li>
+<li>使用 <code>try-finally</code> 确保资源释放</li>
+<li>添加未刷盘数据的计数和告警</li>
+</ol>
+<hr/>
+<h6 id="----3">##### 🟡 中等: 数据源接口设计过于简单，扩展性不足</h6>
+<p><strong>问题</strong>：
+文档第 3.1 节的 <code>IDataSource</code> 接口仅包含基础方法，缺少：</p>
+<ul>
+<li>配置参数传递机制</li>
+<li>运行时参数修改支持</li>
+<li>事件类型定义（error、pause、resume 等）</li>
+<li>元数据查询能力</li>
+</ul>
+<p><strong>涉及文件</strong>：</p>
+<ul>
+<li>文档第 3.1 节 “数据源接口”</li>
+</ul>
+<p><strong>原因</strong>：</p>
+<pre class="chroma"><span class="kr">interface</span> <span class="nx">IDataSource</span> <span class="p">{</span>
+  <span class="nx">start</span><span class="p">()</span><span class="o">:</span> <span class="k">void</span><span class="p">;</span>
+  <span class="nx">stop</span><span class="p">()</span><span class="o">:</span> <span class="k">void</span><span class="p">;</span>
+  <span class="nx">isRunning</span><span class="p">()</span><span class="o">:</span> <span class="kr">boolean</span><span class="p">;</span>
+  <span class="nx">getChannelNames</span><span class="p">()</span><span class="o">:</span> <span class="kt">string</span><span class="p">[];</span>
+  <span class="nx">onData</span><span class="p">(</span><span class="nx">callback</span><span class="o">:</span> <span class="p">(</span><span class="nx">channelId</span>: <span class="kt">string</span><span class="p">,</span> <span class="nx">timestamp</span>: <span class="kt">number</span><span class="p">,</span> <span class="nx">value</span>: <span class="kt">number</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="k">void</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span><span class="p">;</span>
+  <span class="c1">// 缺少：
+</span><span class="c1"></span>  <span class="c1">// - configure(config: DataSourceConfig): void
+</span><span class="c1"></span>  <span class="c1">// - getMetadata(): DataSourceMetadata
+</span><span class="c1"></span>  <span class="c1">// - on(event: string, callback: Function): void
+</span><span class="c1"></span><span class="p">}</span>
+</pre><p><strong>改进建议</strong>：</p>
+<pre class="chroma"><span class="kr">interface</span> <span class="nx">IDataSource</span> <span class="p">{</span>
+  <span class="c1">// 现有方法...
+</span><span class="c1"></span>  
+  <span class="c1">// 扩展：配置管理
+</span><span class="c1"></span>  <span class="nx">configure</span><span class="p">(</span><span class="nx">config</span>: <span class="kt">DataSourceConfig</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span><span class="p">;</span>
+  
+  <span class="c1">// 扩展：元数据
+</span><span class="c1"></span>  <span class="nx">getMetadata</span><span class="p">()</span><span class="o">:</span> <span class="nx">DataSourceMetadata</span><span class="p">;</span>
+  
+  <span class="c1">// 扩展：事件系统
+</span><span class="c1"></span>  <span class="nx">on</span><span class="p">(</span><span class="nx">event</span>: <span class="kt">DataSourceEvent</span><span class="p">,</span> <span class="nx">callback</span>: <span class="kt">DataSourceEventHandler</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span><span class="p">;</span>
+  <span class="nx">off</span><span class="p">(</span><span class="nx">event</span>: <span class="kt">DataSourceEvent</span><span class="p">,</span> <span class="nx">callback</span>: <span class="kt">DataSourceEventHandler</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kr">interface</span> <span class="nx">DataSourceMetadata</span> <span class="p">{</span>
+  <span class="nx">channelCount</span>: <span class="kt">number</span><span class="p">;</span>
+  <span class="nx">samplingRate?</span>: <span class="kt">number</span><span class="p">;</span>
+  <span class="nx">startTime?</span>: <span class="kt">number</span><span class="p">;</span>
+  <span class="nx">endTime?</span>: <span class="kt">number</span><span class="p">;</span>
+  <span class="nx">dataSizeBytes</span>: <span class="kt">number</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kr">type</span> <span class="nx">DataSourceEvent</span> <span class="o">=</span> <span class="s1">&#39;start&#39;</span> <span class="o">|</span> <span class="s1">&#39;stop&#39;</span> <span class="o">|</span> <span class="s1">&#39;error&#39;</span> <span class="o">|</span> <span class="s1">&#39;pause&#39;</span> <span class="o">|</span> <span class="s1">&#39;resume&#39;</span> <span class="o">|</span> <span class="s1">&#39;full&#39;</span><span class="p">;</span>
+</pre><hr/>
+<h6 id="----4">##### 🟡 中等: 内存管理策略不明确</h6>
+<p><strong>问题</strong>：
+文档第 5.3 节提到&#34;内存中保留最近 N 个点&#34;，但未给出：</p>
+<ul>
+<li>N 的默认值和配置方式</li>
+<li>环形缓冲区的实现设计</li>
+<li>内存压力检测和自动降级策略</li>
+</ul>
+<p><strong>涉及文件</strong>：</p>
+<ul>
+<li>文档第 5.3 节 “内存优化”</li>
+</ul>
+<p><strong>改进建议</strong>：</p>
+<pre class="chroma"><span class="kr">class</span> <span class="nx">CurveManager</span> <span class="p">{</span>
+  <span class="kr">private</span> <span class="nx">_maxPointsPerChannel</span>: <span class="kt">number</span> <span class="o">=</span> <span class="mi">100000</span><span class="p">;</span>
+  
+  <span class="c1">// 使用环形缓冲区避免数据迁移
+</span><span class="c1"></span>  <span class="nx">append</span><span class="p">(</span><span class="nx">channelId</span>: <span class="kt">string</span><span class="p">,</span> <span class="nx">timestamp</span>: <span class="kt">number</span><span class="p">,</span> <span class="nx">value</span>: <span class="kt">number</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+    <span class="kr">const</span> <span class="nx">curve</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nx">_curves</span><span class="p">.</span><span class="kr">get</span><span class="p">(</span><span class="nx">channelId</span><span class="p">);</span>
+    <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="nx">curve</span><span class="p">)</span> <span class="k">return</span><span class="p">;</span>
+
+    <span class="c1">// 写入位置超过容量时循环覆盖
+</span><span class="c1"></span>    <span class="kr">const</span> <span class="nx">writeIdx</span> <span class="o">=</span> <span class="nx">curve</span><span class="p">.</span><span class="nx">length</span> <span class="o">%</span> <span class="nx">curve</span><span class="p">.</span><span class="nx">capacity</span><span class="p">;</span>
+    <span class="nx">curve</span><span class="p">.</span><span class="nx">timestamps</span><span class="p">[</span><span class="nx">writeIdx</span><span class="p">]</span> <span class="o">=</span> <span class="nx">timestamp</span><span class="p">;</span>
+    <span class="nx">curve</span><span class="p">.</span><span class="nx">values</span><span class="p">[</span><span class="nx">writeIdx</span><span class="p">]</span> <span class="o">=</span> <span class="nx">value</span><span class="p">;</span>
+    <span class="nx">curve</span><span class="p">.</span><span class="nx">length</span><span class="o">++</span><span class="p">;</span>
+    
+    <span class="c1">// 内存压力检测
+</span><span class="c1"></span>    <span class="k">this</span><span class="p">.</span><span class="nx">_checkMemoryPressure</span><span class="p">();</span>
+  <span class="p">}</span>
+  
+  <span class="kr">private</span> <span class="nx">_checkMemoryPressure</span><span class="p">()</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+    <span class="kr">const</span> <span class="nx">used</span> <span class="o">=</span> <span class="nx">process</span><span class="p">.</span><span class="nx">memoryUsage</span><span class="p">();</span>
+    <span class="kr">const</span> <span class="nx">heapUsedMB</span> <span class="o">=</span> <span class="nx">used</span><span class="p">.</span><span class="nx">heapUsed</span> <span class="o">/</span> <span class="mi">1024</span> <span class="o">/</span> <span class="mi">1024</span><span class="p">;</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nx">heapUsedMB</span> <span class="o">&gt;</span> <span class="mi">500</span><span class="p">)</span> <span class="p">{</span>
+      <span class="k">this</span><span class="p">.</span><span class="nx">_triggerDowngrade</span><span class="p">();</span>
+    <span class="p">}</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</pre><hr/>
+<h6 id="----5">##### 🟡 中等: 错误处理设计过于笼统</h6>
+<p><strong>问题</strong>：
+文档第 10 节&#34;错误处理&#34;仅列出几条原则性描述，缺乏：</p>
+<ul>
+<li>具体异常类型定义</li>
+<li>错误传播机制</li>
+<li>用户提示策略</li>
+<li>降级路径的详细设计</li>
+</ul>
+<p><strong>涉及文件</strong>：</p>
+<ul>
+<li>文档第 10 章 “错误处理”</li>
+</ul>
+<p><strong>改进建议</strong>：
+定义具体异常类型和错误码：</p>
+<pre class="chroma"><span class="kr">enum</span> <span class="nx">ErrorCode</span> <span class="p">{</span>
+  <span class="nx">CSV_WRITE_FAILED</span> <span class="o">=</span> <span class="s1">&#39;E001&#39;</span><span class="p">,</span>
+  <span class="nx">MEMORY_INSUFFICIENT</span> <span class="o">=</span> <span class="s1">&#39;E002&#39;</span><span class="p">,</span>
+  <span class="nx">DOWNSAMPLE_FAILED</span> <span class="o">=</span> <span class="s1">&#39;E003&#39;</span><span class="p">,</span>
+  <span class="nx">CHART_INIT_FAILED</span> <span class="o">=</span> <span class="s1">&#39;E004&#39;</span><span class="p">,</span>
+  <span class="nx">MESSAGE_PARSE_ERROR</span> <span class="o">=</span> <span class="s1">&#39;E005&#39;</span>
+<span class="p">}</span>
+
+<span class="kr">class</span> <span class="nx">TraceError</span> <span class="kr">extends</span> <span class="nb">Error</span> <span class="p">{</span>
+  <span class="kr">constructor</span><span class="p">(</span>
+    <span class="kr">public</span> <span class="nx">code</span>: <span class="kt">ErrorCode</span><span class="p">,</span>
+    <span class="nx">message</span>: <span class="kt">string</span><span class="p">,</span>
+    <span class="kr">public</span> <span class="nx">details?</span>: <span class="kt">any</span>
+  <span class="p">)</span> <span class="p">{</span>
+    <span class="kr">super</span><span class="p">(</span><span class="nx">message</span><span class="p">);</span>
+    <span class="k">this</span><span class="p">.</span><span class="nx">name</span> <span class="o">=</span> <span class="s1">&#39;TraceError&#39;</span><span class="p">;</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</pre><hr/>
+<h6 id="----6">##### 🟢 轻微: 消息通信协议缺乏版本控制和类型安全</h6>
+<p><strong>问题</strong>：
+文档第 9 节的通信协议使用字面量对象描述，缺少：</p>
+<ul>
+<li>消息版本号</li>
+<li>TypeScript 类型定义</li>
+<li>消息合法性校验</li>
+</ul>
+<p><strong>改进建议</strong>：</p>
+<pre class="chroma"><span class="c1">// 消息类型定义
+</span><span class="c1"></span><span class="kr">type</span> <span class="nx">ExtensionMessage</span> <span class="o">=</span> 
+  <span class="o">|</span> <span class="nx">DataUpdateMessage</span>
+  <span class="o">|</span> <span class="nx">StatusUpdateMessage</span><span class="p">;</span>
+
+<span class="kr">type</span> <span class="nx">WebviewMessage</span> <span class="o">=</span> 
+  <span class="o">|</span> <span class="nx">StartMessage</span>
+  <span class="o">|</span> <span class="nx">StopMessage</span>
+  <span class="o">|</span> <span class="nx">AddChannelMessage</span>
+  <span class="o">|</span> <span class="nx">RemoveChannelMessage</span>
+  <span class="o">|</span> <span class="nx">ViewportChangeMessage</span>
+  <span class="o">|</span> <span class="nx">AutoScrollMessage</span><span class="p">;</span>
+
+<span class="kr">interface</span> <span class="nx">DataUpdateMessage</span> <span class="p">{</span>
+  <span class="kr">type</span><span class="o">:</span> <span class="s1">&#39;data-update&#39;</span><span class="p">;</span>
+  <span class="nx">version</span>: <span class="kt">1</span><span class="p">;</span>
+  <span class="nx">series</span>: <span class="kt">Array</span><span class="o">&lt;</span><span class="p">{</span> <span class="nx">name</span>: <span class="kt">string</span><span class="p">;</span> <span class="nx">values</span>: <span class="kt">number</span><span class="p">[]</span> <span class="p">}</span><span class="o">&gt;</span><span class="p">;</span>
+  <span class="nx">timestamps</span>: <span class="kt">number</span><span class="p">[];</span>
+  <span class="c1">// ...
+</span><span class="c1"></span><span class="p">}</span>
+</pre><hr/>
+<h6 id="----7">##### 🟢 轻微: 安全性设计章节内容空洞</h6>
+<p><strong>问题</strong>：
+文档第 12 节&#34;安全性考虑&#34;仅列出 4 条标题，无具体实现细节：</p>
+<ul>
+<li>文件路径验证：无具体方案</li>
+<li>输入验证：无范围说明</li>
+<li>内存限制：无具体数值</li>
+<li>CSP策略：无具体配置</li>
+</ul>
+<p><strong>改进建议</strong>：
+补充具体安全措施，如：</p>
+<pre class="chroma"><span class="c1">// 文件路径验证
+</span><span class="c1"></span><span class="kd">function</span> <span class="nx">validateFilePath</span><span class="p">(</span><span class="nx">path</span>: <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="kr">boolean</span> <span class="p">{</span>
+  <span class="kr">const</span> <span class="nx">normalized</span> <span class="o">=</span> <span class="nx">path</span><span class="p">.</span><span class="nx">normalize</span><span class="p">();</span>
+  <span class="kr">const</span> <span class="nx">forbidden</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;..&#39;</span><span class="p">,</span> <span class="s1">&#39;~&#39;</span><span class="p">,</span> <span class="s1">&#39;$&#39;</span><span class="p">];</span>
+  <span class="k">return</span> <span class="o">!</span><span class="nx">forbidden</span><span class="p">.</span><span class="nx">some</span><span class="p">(</span><span class="nx">s</span> <span class="o">=&gt;</span> <span class="nx">normalized</span><span class="p">.</span><span class="nx">includes</span><span class="p">(</span><span class="nx">s</span><span class="p">));</span>
+<span class="p">}</span>
+
+<span class="c1">// 参数范围验证
+</span><span class="c1"></span><span class="kd">function</span> <span class="nx">validateSignalParams</span><span class="p">(</span><span class="kr">type</span><span class="o">:</span> <span class="kt">string</span><span class="p">,</span> <span class="nx">params</span>: <span class="kt">Record</span><span class="p">&lt;</span><span class="nt">string</span><span class="err">,</span> <span class="na">number</span><span class="p">&gt;)</span><span class="o">:</span> <span class="kr">boolean</span> <span class="p">{</span>
+  <span class="kr">const</span> <span class="nx">ranges</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="nx">frequency</span><span class="o">:</span> <span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mi">1000</span><span class="p">],</span>
+    <span class="nx">amplitude</span><span class="o">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">],</span>
+    <span class="c1">// ...
+</span><span class="c1"></span>  <span class="p">};</span>
+  <span class="c1">// 实现范围检查
+</span><span class="c1"></span><span class="p">}</span>
+</pre><hr/>
+<h5 id="heading-30">整体改进建议</h5>
+<ol>
+<li>
+<p><strong>补充详细设计</strong>：当前文档偏重架构设计，核心模块的详细设计（如错误处理、边界情况）不足</p>
+</li>
+<li>
+<p><strong>增加时序图</strong>：数据流部分可补充时序图，展示各组件的交互顺序</p>
+</li>
+<li>
+<p><strong>完善接口定义</strong>：IDataSource、IChartSlot 等接口应增加更多方法和类型定义</p>
+</li>
+<li>
+<p><strong>补充测试用例设计</strong>：第 13 节测试策略应从&#34;待添加&#34;改为具体的测试用例设计</p>
+</li>
+<li>
+<p><strong>增加性能指标</strong>：各模块应补充具体的性能指标目标（如延迟、吞吐量）</p>
+</li>
+<li>
+<p><strong>补充配置设计</strong>：系统运行时配置（如最大通道数、降采样阈值）应有配置文件或 UI 配置</p>
+</li>
+</ol>
+<hr/>
+<h5 id="heading-31">总结性评价</h5>
+<p><strong>优点</strong>：</p>
+<ul>
+<li>文档结构清晰，章节划分合理</li>
+<li>技术选型恰当，uPlot + LTTB 的组合适合大数据可视化场景</li>
+<li>架构设计合理，Extension Host + Webview 分离良好</li>
+<li>核心算法有完整实现代码</li>
+</ul>
+<p><strong>不足</strong>：</p>
+<ul>
+<li>作为技术设计文档，深度不足：错误处理、边界情况、并发安全、内存管理等方面描述较浅</li>
+<li>LTTB 算法实现存在精度问题</li>
+<li>Webview 状态管理设计落后，使用大量全局变量</li>
+<li>安全性设计流于形式</li>
+<li>缺少状态图、时序图等 UML 图补充说明</li>
+</ul>
+<p><strong>建议</strong>：补充核心模块的详细设计，特别是错误处理、并发安全、内存管理、接口扩展等方面。LTTB 算法需要修正实现。Webview 状态管理建议重构为模块化设计。</p>
+<hr/>
+<h4 id="-docdevunitrace-02-md">文件: doc/DevUniTrace-第一次迭代/02-用户故事与需求.md</h4>
+<h5 id="heading-32">功能与架构概述</h5>
+<p>本项目 <strong>DevUniTrace</strong> 是一个面向嵌入式/工业软件开发者的 <strong>VSCode 插件</strong>形式的时序数据可视化工具。其核心定位为高性能百万级数据展示与分析调试工具。</p>
+<p><strong>技术架构要点：</strong></p>
+<ul>
+<li><strong>数据处理</strong>：使用 Float64Array 进行内存存储，采用 LTTB（Largest-Triangle-Three-Buckets）算法进行降采样，将百万级数据点压缩至约1000点显示</li>
+<li><strong>计算分离</strong>：数据处理在 Extension Host 进程执行，Webview 仅接收降采样结果，避免阻塞 UI</li>
+<li><strong>可视化引擎</strong>：基于 uPlot 图表库实现示波器风格界面</li>
+<li><strong>数据源</strong>：内置信号生成器（支持6种波形），支持 CSV 文件持久化</li>
+</ul>
+<p><strong>总体评价</strong>：需求文档结构完整，User Story 划分清晰，覆盖了从 P0 到 P1 的功能优先级，技术选型合理（Extension Host 分离计算、uPlot 高性能渲染）。但需求文档中存在若干逻辑不一致、遗漏和潜在风险点，需进一步完善。</p>
+<hr/>
+<h5 id="heading-33">工作量评估</h5>
+<p>基于文档中提供的故事点统计：</p>
+<ul>
+<li><strong>P0 功能</strong>：21 故事点（百万级数据8 + 信号生成5 + 示波器UI5 + 缩放导航3）</li>
+<li><strong>P1 功能</strong>：13 故事点（Tooltip2 + 分组8 + CSV持久化3）</li>
+<li><strong>总计</strong>：34 故事点</li>
+</ul>
+<p><strong>评估</strong>：作为一个 VSCode 扩展项目，34 故事点的工作量适中。核心难点在于：</p>
+<ol>
+<li>LTTB 降采样算法实现与性能优化</li>
+<li>uPlot 多图表分组渲染（overlay/split 混合模式）</li>
+<li>Extension Host 与 Webview 之间的数据通信</li>
+<li>CSV 文件分片写入的内存管理</li>
+</ol>
+<hr/>
+<h5 id="heading-34">代码质量评价</h5>
+<p>由于本次提交的是 <strong>需求文档</strong>（用户故事与需求），而非实际代码实现，此处评估文档本身的质量：</p>
+<p><strong>优点：</strong></p>
+<ul>
+<li>结构化良好，采用标准 User Story 格式（角色、场景、目标）</li>
+<li>验收标准明确，部分带有勾选状态</li>
+<li>技术实现说明详细，如 LTTB 算法、Float64Array 存储</li>
+<li>非功能性需求覆盖全面（性能、兼容性、可维护性、可扩展性）</li>
+<li>包含需求变更记录，便于追溯</li>
+</ul>
+<p><strong>问题：</strong></p>
+<ul>
+<li>需求一致性存在多处矛盾（如自动滚动功能定义、并发曲线数量）</li>
+<li>部分验收标准与技术实现细节混淆</li>
+<li>缺失关键需求的详细设计（如分组管理的图表布局算法）</li>
+<li>边界条件与异常场景覆盖不足</li>
+</ul>
+<hr/>
+<h5 id="heading-35">详细问题列表</h5>
+<h6 id="---csv--1">##### 🔴 严重: CSV 持久化与信号生成器功能冲突</h6>
+<ul>
+<li><strong>问题</strong>：User Story 2（信号生成器）与 User Story 7（CSV持久化）之间存在功能边界模糊。信号生成器的验收标准要求&#34;数据自动保存为CSV文件&#34;，但文档未明确说明：
+<ul>
+<li>是信号生成器直接负责 CSV 写入，还是存在独立的数据存储模块？</li>
+<li>CSV 持久化是否也支持从外部 CSV 加载数据（与变更记录中&#34;从CSV加载→信号生成器&#34;矛盾）？</li>
+</ul>
+</li>
+<li><strong>原因</strong>：需求变更记录显示原需求为&#34;从CSV加载&#34;，后改为&#34;信号生成器&#34;，但未同步删除或重新定义 CSV 持久化需求的适用范围</li>
+<li><strong>改进建议</strong>：明确定义数据流架构——信号生成器仅负责生成测试数据，CSV 持久化作为独立功能（支持信号生成数据的导出，或未来支持外部CSV导入）</li>
+</ul>
+<hr/>
+<h6 id="----8">##### 🔴 严重: 内存需求估算不足</h6>
+<ul>
+<li><strong>问题</strong>：性能需求中提到&#34;20条曲线×100万点 ≈ 160MB&#34;，但此估算仅考虑了 Float64Array 的原始存储（20 × 1,000,000 × 8字节 = 160MB），未计入：
+<ul>
+<li>JavaScript 对象头开销、V8 堆内存管理开销</li>
+<li>降采样前的原始数据副本（Extension Host 与 Webview 间传输）</li>
+<li>uPlot 内部数据结构、DOM 节点、Canvas 渲染缓冲</li>
+<li>CSV 写入缓冲、文件句柄</li>
+</ul>
+</li>
+<li><strong>风险</strong>：实际内存占用可能达到 500MB-1GB，在 VSCode 扩展环境中可能导致进程 OOM 崩溃</li>
+<li><strong>改进建议</strong>：
+<ol>
+<li>修正内存需求文档，明确峰值内存预估</li>
+<li>考虑流式处理方案：数据分段加载、分批降采样</li>
+<li>实现内存监控，超阈值时触发数据释放或警告</li>
+</ol>
+</li>
+</ul>
+<hr/>
+<h6 id="----9">##### 🟡 中等: 自动滚动功能需求矛盾</h6>
+<ul>
+<li><strong>问题</strong>：User Story 4 验收标准要求&#34;自动滚动模式：跟随最新数据&#34;和&#34;拖拽时自动禁用自动滚动&#34;，但 User Story 2 中信号生成器的验收标准要求&#34;启动/停止控制&#34;。这两个需求对&#34;自动滚动&#34;的行为定义不一致：
+<ul>
+<li>信号生成器的&#34;启动&#34;是否等同于&#34;自动滚动&#34;？</li>
+<li>停止信号生成时，数据是否保留在视图最新位置？</li>
+</ul>
+</li>
+<li><strong>改进建议</strong>：统一自动滚动的状态定义，建议采用三种模式：<code>运行中（滚动）</code>、<code>运行中（暂停）</code>、<code>停止</code></li>
+</ul>
+<hr/>
+<h6 id="----10">##### 🟡 中等: 曲线数量定义不一致</h6>
+<ul>
+<li><strong>问题</strong>：
+<ul>
+<li>User Story 1 验收标准：“支持最多20条曲线同时显示”</li>
+<li>性能需求：“并发曲线：最多20条”</li>
+<li>测试场景：“创建5条曲线，每条100万数据点”</li>
+<li>配色方案：“10种霓虹色”</li>
+</ul>
+</li>
+<li><strong>原因</strong>：需求中存在 5条、10条、20条 三种不同数量，边界未定义</li>
+<li><strong>改进建议</strong>：统一曲线数量限制为 20 条，并确保配色方案可循环使用（10种颜色不够20条曲线使用）</li>
+</ul>
+<hr/>
+<h6 id="----11">##### 🟡 中等: 分组渲染技术可行性存疑</h6>
+<ul>
+<li><strong>问题</strong>：User Story 6 要求&#34;分组内曲线共享坐标系（overlay）“和&#34;未分组曲线独立坐标系（split）&#34;，但未说明技术实现方案。uPlot 原生并不支持在一个图表实例中混合 overlay/split 模式，需要：
+<ul>
+<li>每个分组创建独立的 uPlot 实例</li>
+<li>未分组曲线各自创建独立实例</li>
+<li>X轴同步机制实现</li>
+</ul>
+</li>
+<li><strong>风险</strong>：多 uPlot 实例同步渲染可能导致性能下降，与 10fps 刷新率要求冲突</li>
+<li><strong>改进建议</strong>：补充技术设计文档，说明多图表布局算法和同步机制，或考虑使用 uPlot 的 multi-axis 插件</li>
+</ul>
+<hr/>
+<h6 id="----12">##### 🟡 中等: 缺失边界条件与异常场景</h6>
+<ul>
+<li><strong>问题</strong>：所有测试场景仅覆盖正面用例（happy path），缺失以下场景：
+<ul>
+<li>加载空数据文件</li>
+<li>加载损坏/格式错误的 CSV</li>
+<li>超过 100万点 数据的处理策略</li>
+<li>20条曲线 全部显示时的渲染性能</li>
+<li>网络断开时 CSV 写入失败处理</li>
+<li>信号参数越界（如频率为负数）</li>
+</ul>
+</li>
+<li><strong>改进建议</strong>：补充边界条件和异常场景测试用例</li>
+</ul>
+<hr/>
+<h6 id="----13">##### 🟢 轻微: 文档结构层级混乱</h6>
+<ul>
+<li><strong>问题</strong>：文档中存在&#34;Epic: 时序数据可视化工具&#34;作为顶层，但各 User Story 独立定义，未明确归类到 Epic 下。需求变更记录与各 User Story 混合排列，影响可读性</li>
+<li><strong>改进建议</strong>：调整文档结构，按 <code>Epic → Feature Group → User Story</code> 层级组织</li>
+</ul>
+<hr/>
+<h6 id="----14">##### 🟢 轻微: 验收标准标记不一致</h6>
+<ul>
+<li><strong>问题</strong>：部分验收标准带有 <code>[x]</code> 勾选，部分未标记，无法判断哪些已实现、哪些待开发</li>
+<li><strong>改进建议</strong>：统一验收标准标记规范，或添加状态说明（如&#34;已实现”、“待开发”、“设计中”）</li>
+</ul>
+<hr/>
+<h6 id="---uplot-">##### 🟢 轻微: uPlot 库锁定缺失</h6>
+<ul>
+<li><strong>问题</strong>：技术实现中提到使用 uPlot，但未指定具体版本号。uPlot API 存在 breaking changes</li>
+<li><strong>改进建议</strong>：在兼容性需求中明确 uPlot 版本约束（如 <code>^1.6.0</code>）</li>
+</ul>
+<hr/>
+<h5 id="heading-36">整体改进建议</h5>
+<ol>
+<li><strong>补充技术架构文档</strong>：针对多图表分组、同步机制、Extension Host 通信协议等关键设计点补充详细技术方案</li>
+<li><strong>统一需求定义</strong>：消除自动滚动、曲线数量、CSV 功能边界等矛盾点</li>
+<li><strong>完善性能测试用例</strong>：增加压力测试场景，覆盖 20 条曲线、百万级数据、10fps 刷新率的组合场景</li>
+<li><strong>增加错误处理设计</strong>：明确各模块的异常捕获、报告、恢复机制</li>
+<li><strong>重新评估内存需求</strong>：基于实际测试数据修正内存预估，并设计内存保护机制</li>
+</ol>
+<hr/>
+<h5 id="heading-37">总结性评价</h5>
+<p>本次提交的需求文档整体质量良好，功能定义较为完整，技术选型合理。作为 VSCode 扩展的时序数据可视化工具，其核心挑战在于：</p>
+<ul>
+<li><strong>性能平衡</strong>：百万级数据渲染与 10fps 刷新率的实现难度</li>
+<li><strong>架构复杂性</strong>：多图表分组 + overlay/split 混合模式</li>
+<li><strong>资源管理</strong>：内存占用控制与 CSV 文件写入效率</li>
+</ul>
+<p><strong>建议优先处理</strong>：</p>
+<ol>
+<li>明确 CSV 持久化与信号生成器的功能边界（严重）</li>
+<li>修正内存需求估算，增加内存保护机制（严重）</li>
+<li>补充技术设计文档，验证 uPlot 多实例方案的可行性（中等）</li>
+<li>统一自动滚动、曲线数量等需求定义（中等）</li>
+</ol>
+<p>在实现前建议补充详细的系统设计文档，以降低开发过程中的架构风险。</p>
+<hr/>
+<h3 id="heading-38">标准文件审核结果</h3>
+<h4 id="-docdevunitrace-01-sprintmd">文件: doc/DevUniTrace-第一次迭代/01-Sprint概览.md</h4>
+<h5 id="heading-39">功能与架构概述</h5>
+<p>本项目是一个VSCode插件（DevUniTrace），用于实现百万级时序数据的高性能可视化展示。架构采用主Extension Host（Node.js）与Webview分离的设计模式，核心组件包括：CurveManager（Float64Array内存管理）、LTTB降采样器、CSV分片写入器、SignalGenerator信号生成器，以及基于uPlot的Webview可视化界面。</p>
+<p><strong>总体评价</strong>：架构设计清晰，分层合理，采用LTTB降采样和uPlot高性能图表库是合理的技术选型。文档对交付物和Sprint目标描述完整，但作为Sprint概览文档，缺少对具体代码实现细节的审查支撑。</p>
+<hr/>
+<h5 id="heading-40">工作量评估</h5>
+<p>本次Sprint交付物涵盖数据层、信号生成、可视化层、交互功能四大模块，共约20个子功能点。考虑到AI辅助结对编程模式，开发效率较高，工作量评估为<strong>中等偏上</strong>，符合第一次迭代MVP的预期范围。</p>
+<hr/>
+<h5 id="heading-41">代码质量评价</h5>
+<p>由于本次审查对象为Sprint概览文档（非实际代码文件），无法直接评估代码实现质量。但基于文档描述，可推断以下质量特征：</p>
+<ul>
+<li><strong>结构清晰</strong>：模块划分合理，接口定义规范（IDataSource接口）</li>
+<li><strong>技术选型得当</strong>：LTTB降采样+uPlot组合适合大规模数据可视化</li>
+<li><strong>性能意识明确</strong>：10fps刷新、降采样至1000点显示</li>
+<li><strong>文档完整性良好</strong>：Sprint目标、交付物、技术债务、后续计划均有覆盖</li>
+</ul>
+<hr/>
+<h5 id="heading-42">详细问题列表</h5>
+<p>本审查对象为.md文档而非源代码文件，以下问题基于文档描述推断或文档本身的问题：</p>
+<h6 id="1--">1. 🟡 中等：缺少单元测试覆盖</h6>
+<ul>
+<li><strong>问题</strong>：文档中明确提到&#34;测试方式: 手动测试 + F5调试&#34;，未提及任何自动化测试</li>
+<li><strong>风险</strong>：手动测试难以覆盖边界条件和回归测试，导致迭代开发时引入未知bug</li>
+<li><strong>原因</strong>：第一次迭代侧重功能实现，测试基础设施未建立</li>
+<li><strong>改进建议</strong>：在下一次迭代计划中优先添加单元测试覆盖核心算法（LTTB、CurveManager、SignalGenerator）</li>
+<li><strong>涉及文件</strong>：文档中&#34;下一步计划 - 架构优化&#34;章节</li>
+</ul>
+<hr/>
+<h6 id="2--">2. 🟢 轻微：文档中部分术语不一致</h6>
+<ul>
+<li><strong>问题</strong>：文档标题为&#34;DevUniTrace-第一次迭代&#34;，但多处使用&#34;DevUniTrace MVP&#34;</li>
+<li><strong>风险</strong>：团队沟通时可能产生歧义</li>
+<li><strong>原因</strong>：文档撰写时未统一命名规范</li>
+<li><strong>改进建议</strong>：统一使用&#34;DevUniTrace MVP&#34;或&#34;DevUniTrace第一次迭代&#34;两种表述之一</li>
+</ul>
+<hr/>
+<h6 id="3--">3. 🟡 中等：性能指标缺乏量化基准</h6>
+<ul>
+<li><strong>问题</strong>：文档声称&#34;支持百万级数据点&#34;，但未说明具体硬件环境下的测试结果</li>
+<li><strong>风险</strong>：在不同配置机器上可能无法达到预期性能</li>
+<li><strong>原因</strong>：首次迭代未进行完整的性能基准测试</li>
+<li><strong>改进建议</strong>：添加性能测试报告，记录不同数据量（10万/50万/100万）下的加载时间、渲染帧率、内存占用等指标</li>
+</ul>
+<hr/>
+<h6 id="4--">4. 🟢 轻微：技术债务章节与&#34;待优化&#34;存在矛盾</h6>
+<ul>
+<li><strong>问题</strong>：文档&#34;技术债务与已知问题 - 待优化&#34;写&#34;无重大技术债务&#34;，但前面列举了多个已解决的问题</li>
+<li><strong>风险</strong>：给阅读者造成困惑，不清楚项目当前是否存在技术债务</li>
+<li><strong>原因</strong>：文档撰写逻辑不够严谨</li>
+<li><strong>改进建议</strong>：明确区分&#34;已解决的技术问题&#34;和&#34;剩余技术债务&#34;，或调整表述为&#34;当前无待解决的技术债务&#34;</li>
+</ul>
+<hr/>
+<h5 id="heading-43">整体改进建议</h5>
+<ol>
+<li><strong>建立测试体系</strong>：尽快引入单元测试框架（如Vitest），覆盖核心算法模块</li>
+<li><strong>完善性能测试</strong>：补充不同数据量级的性能基准测试报告</li>
+<li><strong>规范文档撰写</strong>：统一术语定义，厘清技术债务分类</li>
+<li><strong>增加错误处理文档</strong>：当前文档未提及异常场景（如CSV写入失败、数据源加载超时）的处理方案</li>
+<li><strong>补充安全审查要点</strong>：作为数据处理工具，应明确是否处理用户敏感数据、是否有权限控制等安全考量</li>
+</ol>
+<hr/>
+<h5 id="heading-44">总结性评价</h5>
+<p>本次审查对象为Sprint概览文档，整体质量良好，架构设计合理，功能目标明确。作为MVP首次迭代，交付物完整度较高。<strong>本次审查未发现严重（🔴）级别问题</strong>，主要问题集中在测试覆盖不足和文档规范性两个方面，属于中等（🟡）和轻微（🟢）级别。建议在后续迭代中优先补齐单元测试，并完善性能基准测试数据。</p>
+<hr/>
+<h5 id="heading-45">代码审查</h5>
+<blockquote>
+<p>注：由于审查对象为Markdown文档而非源代码文件，无法进行传统意义的代码级bug扫描。上述问题列表基于文档描述和软件工程最佳实践推断，建议在获取实际源代码后进行深度代码审查。</p>
+</blockquote>
+<hr/>
+<h4 id="-docdevunitrace-05-sprintmd">文件: doc/DevUniTrace-第一次迭代/05-Sprint回顾.md</h4>
+<h5 id="heading-46">功能与架构概述</h5>
+<p>基于提供的Sprint回顾文档，DevUniTrace 是一个面向 VSCode 扩展的时序数据可视化工具，采用 <strong>Extension + Webview</strong> 的分层架构。</p>
+<p><strong>核心能力</strong>：</p>
+<ul>
+<li>百万级时序曲线渲染（基于 uPlot + LTTB 降采样）</li>
+<li>6种内置信号生成器</li>
+<li>实时 CSV 文件写入（自动分片）</li>
+<li>曲线分组管理（拖拽分配、右键菜单）</li>
+<li>数字示波器风格 UI（双标签页、缩放、平移、Tooltip）</li>
+</ul>
+<p><strong>架构特点</strong>：</p>
+<ul>
+<li>Extension 负责数据源管理、信号生成、文件 I/O</li>
+<li>Webview 负责渲染、交互、状态管理</li>
+<li>双向通信通过 <code>postMessage</code> 机制</li>
+</ul>
+<p><strong>总体评价</strong>：功能完整、性能优秀，但文档中提及的部分技术方案存在潜在风险，需要进一步审查。</p>
+<hr/>
+<h5 id="heading-47">工作量评估</h5>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>评估</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>代码行数</td>
+<td>~3500 行（15个 TypeScript 文件）</td>
+</tr>
+<tr>
+<td>功能点数</td>
+<td>25+ 核心功能</td>
+</tr>
+<tr>
+<td>迭代周期</td>
+<td>1个完整 Sprint</td>
+</tr>
+<tr>
+<td>Bug 修复</td>
+<td>4个主要问题（Y轴闪烁、拖拽冲突、Tooltip闪烁、自动滚动不一致）</td>
+</tr>
+<tr>
+<td>重构</td>
+<td>1次（splitMode → 分组架构）</td>
+</tr>
+</tbody>
+</table>
+<p>工作量评估：<strong>中等偏上</strong>，实现效率较高。</p>
+<hr/>
+<h5 id="heading-48">代码质量评价</h5>
+<p><strong>优点</strong>：</p>
+<ul>
+<li>✅ 模块化设计，职责清晰</li>
+<li>✅ 接口优先，易于扩展</li>
+<li>✅ 性能优化到位（LTTB、Float64Array）</li>
+<li>✅ 错误处理有基础覆盖</li>
+</ul>
+<p><strong>待改进</strong>：</p>
+<ul>
+<li>⚠️ 缺少单元测试和自动化测试</li>
+<li>⚠️ 部分函数较长，可进一步拆分</li>
+<li>⚠️ 类型定义可以更严格</li>
+<li>⚠️ 配置不持久化，重启后丢失</li>
+</ul>
+<hr/>
+<h5 id="heading-49">详细问题列表</h5>
+<h5 id="---5">🟡 中等: 降采样算法实现可能存在边界条件问题</h5>
+<p><strong>涉及文件</strong>: 文档中提及 Downsampler 模块</p>
+<p><strong>问题描述</strong>:
+文档中未展示 LTTB 降采样的完整实现代码，但提到&#34;降采样耗时：~10ms (100万点 → 1000点)&#34;。LTTB 算法在极端边界条件下（如数据点少于目标采样点数、单调数据、NaN值等）可能返回异常结果或抛出异常。</p>
+<p><strong>改进建议</strong>:</p>
+<pre class="chroma"><span class="c1">// 添加边界检查
+</span><span class="c1"></span><span class="kr">export</span> <span class="kd">function</span> <span class="nx">downsample</span><span class="p">(</span><span class="nx">timestamps</span>: <span class="kt">Float64Array</span><span class="p">,</span> <span class="nx">values</span>: <span class="kt">Float64Array</span><span class="p">,</span> <span class="nx">targetPoints</span>: <span class="kt">number</span><span class="p">)</span><span class="o">:</span> <span class="p">{</span> <span class="nx">timestamps</span>: <span class="kt">Float64Array</span><span class="p">;</span> <span class="nx">values</span>: <span class="kt">Float64Array</span> <span class="p">}</span> <span class="p">{</span>
+  <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="nx">timestamps</span> <span class="o">||</span> <span class="o">!</span><span class="nx">values</span> <span class="o">||</span> <span class="nx">timestamps</span><span class="p">.</span><span class="nx">length</span> <span class="o">===</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">return</span> <span class="p">{</span> <span class="nx">timestamps</span>: <span class="kt">new</span> <span class="nx">Float64Array</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="nx">values</span>: <span class="kt">new</span> <span class="nx">Float64Array</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span> <span class="p">};</span>
+  <span class="p">}</span>
+  <span class="k">if</span> <span class="p">(</span><span class="nx">targetPoints</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="o">||</span> <span class="nx">targetPoints</span> <span class="o">&gt;=</span> <span class="nx">timestamps</span><span class="p">.</span><span class="nx">length</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">return</span> <span class="p">{</span> <span class="nx">timestamps</span>: <span class="kt">timestamps.slice</span><span class="p">(),</span> <span class="nx">values</span>: <span class="kt">values.slice</span><span class="p">()</span> <span class="p">};</span>
+  <span class="p">}</span>
+  <span class="c1">// 过滤 NaN 和 Infinity
+</span><span class="c1"></span>  <span class="c1">// ... 原有实现
+</span><span class="c1"></span><span class="p">}</span>
+</pre><hr/>
+<h5 id="---6">🟡 中等: 全局拖拽监听器可能导致内存泄漏</h5>
+<p><strong>涉及文件</strong>: 文档中&#34;挑战2: Split模式拖拽冲突&#34;解决方案</p>
+<p><strong>问题描述</strong>:</p>
+<pre class="chroma"><span class="c1">// 全局单一拖拽监听器
+</span><span class="c1"></span><span class="kd">let</span> <span class="nx">_dragOverEl</span>: <span class="kt">HTMLElement</span> <span class="o">|</span> <span class="kc">null</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+
+<span class="nb">window</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s1">&#39;mousemove&#39;</span><span class="p">,</span> <span class="p">(</span><span class="nx">e</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
+  <span class="k">if</span> <span class="p">(</span><span class="nx">_dragOverEl</span><span class="p">)</span> <span class="p">{</span>
+    <span class="c1">// 处理拖拽
+</span><span class="c1"></span>  <span class="p">}</span>
+<span class="p">});</span>
+</pre><p>文档未说明该监听器是否在组件卸载时移除。如果 Webview 销毁时未清理，会导致内存泄漏。</p>
+<p><strong>改进建议</strong>:</p>
+<pre class="chroma"><span class="c1">// 在组件卸载/销毁时移除
+</span><span class="c1"></span><span class="kr">export</span> <span class="kd">function</span> <span class="nx">cleanupDragListener() {</span>
+  <span class="nb">window</span><span class="p">.</span><span class="nx">removeEventListener</span><span class="p">(</span><span class="s1">&#39;mousemove&#39;</span><span class="p">,</span> <span class="nx">handleDragMove</span><span class="p">);</span>
+  <span class="nb">window</span><span class="p">.</span><span class="nx">removeEventListener</span><span class="p">(</span><span class="s1">&#39;mouseup&#39;</span><span class="p">,</span> <span class="nx">handleDragEnd</span><span class="p">);</span>
+<span class="p">}</span>
+</pre><hr/>
+<h5 id="--tooltip-">🟡 中等: Tooltip 互斥机制可能存在竞态条件</h5>
+<p><strong>涉及文件</strong>: 文档中&#34;挑战3: Tooltip闪烁&#34;解决方案</p>
+<p><strong>问题描述</strong>:</p>
+<pre class="chroma"><span class="kd">let</span> <span class="nx">_hoveredChartIdx</span>: <span class="kt">number</span> <span class="o">|</span> <span class="kc">null</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="nx">_currentSlots</span><span class="p">.</span><span class="nx">length</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="o">&amp;&amp;</span> <span class="nx">_hoveredChartIdx</span> <span class="o">!==</span> <span class="nx">slotIdx</span><span class="p">)</span> <span class="p">{</span>
+  <span class="nx">tt</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">display</span> <span class="o">=</span> <span class="s1">&#39;none&#39;</span><span class="p">;</span>
+  <span class="k">return</span><span class="p">;</span>
+<span class="p">}</span>
+</pre><p>多图表场景下，<code>_hoveredChartIdx</code> 的更新和 <code>tooltip</code> 插件的执行之间可能存在竞态条件，导致偶尔闪烁。</p>
+<p><strong>改进建议</strong>:</p>
+<pre class="chroma"><span class="c1">// 使用锁机制或原子操作
+</span><span class="c1"></span><span class="kd">let</span> <span class="nx">_tooltipLock</span> <span class="o">=</span> <span class="kc">false</span><span class="p">;</span>
+
+<span class="kd">function</span> <span class="nx">showTooltip</span><span class="p">(</span><span class="nx">slotIdx</span>: <span class="kt">number</span><span class="p">)</span> <span class="p">{</span>
+  <span class="k">if</span> <span class="p">(</span><span class="nx">_tooltipLock</span><span class="p">)</span> <span class="k">return</span><span class="p">;</span>
+  <span class="nx">_tooltipLock</span> <span class="o">=</span> <span class="kc">true</span><span class="p">;</span>
+  
+  <span class="k">try</span> <span class="p">{</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nx">_currentSlots</span><span class="p">.</span><span class="nx">length</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="o">&amp;&amp;</span> <span class="nx">_hoveredChartIdx</span> <span class="o">!==</span> <span class="nx">slotIdx</span><span class="p">)</span> <span class="p">{</span>
+      <span class="nx">tt</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">display</span> <span class="o">=</span> <span class="s1">&#39;none&#39;</span><span class="p">;</span>
+      <span class="k">return</span><span class="p">;</span>
+    <span class="p">}</span>
+    <span class="c1">// ... 显示逻辑
+</span><span class="c1"></span>  <span class="p">}</span> <span class="k">finally</span> <span class="p">{</span>
+    <span class="nx">_tooltipLock</span> <span class="o">=</span> <span class="kc">false</span><span class="p">;</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</pre><hr/>
+<h5 id="--y">🟢 轻微: Y轴范围回调中使用了私有属性</h5>
+<p><strong>涉及文件</strong>: 文档中&#34;挑战1: Y轴缩放闪烁&#34;解决方案</p>
+<p><strong>问题描述</strong>:</p>
+<pre class="chroma"><span class="nx">range</span><span class="o">:</span> <span class="p">(</span><span class="nx">u</span><span class="p">,</span> <span class="nx">dataMin</span><span class="p">,</span> <span class="nx">dataMax</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
+  <span class="k">if</span> <span class="p">(</span><span class="nx">u</span><span class="p">.</span><span class="nx">_desiredYMin</span> <span class="o">!=</span> <span class="kc">null</span> <span class="o">&amp;&amp;</span> <span class="nx">u</span><span class="p">.</span><span class="nx">_desiredYMax</span> <span class="o">!=</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">return</span> <span class="p">[</span><span class="nx">u</span><span class="p">.</span><span class="nx">_desiredYMin</span><span class="p">,</span> <span class="nx">u</span><span class="p">.</span><span class="nx">_desiredYMax</span><span class="p">];</span>
+  <span class="p">}</span>
+  <span class="c1">// ...
+</span><span class="c1"></span><span class="p">}</span>
+</pre><p>直接访问 <code>u._desiredYMin</code> 和 <code>u._desiredYMax</code> 是访问 uPlot 的私有/非文档化属性，未来版本升级可能导致兼容性问题。</p>
+<p><strong>改进建议</strong>:</p>
+<pre class="chroma"><span class="c1">// 使用自定义存储或扩展uPlot实例
+</span><span class="c1"></span><span class="kr">interface</span> <span class="nx">PlotInstance</span> <span class="kr">extends</span> <span class="nx">uPlot</span> <span class="p">{</span>
+  <span class="nx">_customState</span><span class="o">?:</span> <span class="p">{</span>
+    <span class="nx">desiredYMin?</span>: <span class="kt">number</span><span class="p">;</span>
+    <span class="nx">desiredYMax?</span>: <span class="kt">number</span><span class="p">;</span>
+  <span class="p">};</span>
+<span class="p">}</span>
+
+<span class="c1">// 或使用官方推荐的 hooks 机制
+</span></pre><hr/>
+<h5 id="---7">🟢 轻微: 状态同步代码分散，缺乏统一管理</h5>
+<p><strong>涉及文件</strong>: 涉及 Extension 与 Webview 通信多处</p>
+<p><strong>问题描述</strong>:
+文档中多处提到状态同步问题：</p>
+<ul>
+<li>“Extension的 <code>_autoScroll</code> 和 <code>_viewport</code> 状态不同步”</li>
+<li>“跨进程状态同步要显式处理”</li>
+</ul>
+<p>但解决方案散落在各处，缺乏统一的状态管理机制。</p>
+<p><strong>改进建议</strong>:</p>
+<pre class="chroma"><span class="c1">// 创建统一的状态管理器
+</span><span class="c1"></span><span class="kr">class</span> <span class="nx">StateManager</span> <span class="p">{</span>
+  <span class="kr">private</span> <span class="nx">state</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="nx">autoScroll</span>: <span class="kt">true</span><span class="p">,</span>
+    <span class="nx">viewport</span><span class="o">:</span> <span class="p">{</span> <span class="nx">xMin</span>: <span class="kt">0</span><span class="p">,</span> <span class="nx">xMax</span>: <span class="kt">1000</span> <span class="p">},</span>
+    <span class="nx">curveGroups</span><span class="o">:</span> <span class="p">[],</span>
+    <span class="c1">// ...
+</span><span class="c1"></span>  <span class="p">};</span>
+  
+  <span class="kr">private</span> <span class="nx">listeners</span>: <span class="kt">Map</span><span class="p">&lt;</span><span class="nt">string</span><span class="err">,</span> <span class="na">Function</span><span class="err">[]</span><span class="p">&gt;</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Map</span><span class="p">();</span>
+  
+  <span class="kr">set</span><span class="p">(</span><span class="nx">key</span>: <span class="kt">string</span><span class="p">,</span> <span class="nx">value</span>: <span class="kt">any</span><span class="p">,</span> <span class="nx">syncToRemote</span> <span class="o">=</span> <span class="kc">true</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">this</span><span class="p">.</span><span class="nx">state</span><span class="p">[</span><span class="nx">key</span><span class="p">]</span> <span class="o">=</span> <span class="nx">value</span><span class="p">;</span>
+    <span class="k">this</span><span class="p">.</span><span class="nx">notify</span><span class="p">(</span><span class="nx">key</span><span class="p">,</span> <span class="nx">value</span><span class="p">);</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nx">syncToRemote</span><span class="p">)</span> <span class="p">{</span>
+      <span class="k">this</span><span class="p">.</span><span class="nx">syncToWebview</span><span class="p">(</span><span class="nx">key</span><span class="p">,</span> <span class="nx">value</span><span class="p">);</span>
+    <span class="p">}</span>
+  <span class="p">}</span>
+  
+  <span class="kr">get</span><span class="p">(</span><span class="nx">key</span>: <span class="kt">string</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">return</span> <span class="k">this</span><span class="p">.</span><span class="nx">state</span><span class="p">[</span><span class="nx">key</span><span class="p">];</span>
+  <span class="p">}</span>
+  
+  <span class="nx">on</span><span class="p">(</span><span class="nx">key</span>: <span class="kt">string</span><span class="p">,</span> <span class="nx">callback</span>: <span class="kt">Function</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="k">this</span><span class="p">.</span><span class="nx">listeners</span><span class="p">.</span><span class="nx">has</span><span class="p">(</span><span class="nx">key</span><span class="p">))</span> <span class="p">{</span>
+      <span class="k">this</span><span class="p">.</span><span class="nx">listeners</span><span class="p">.</span><span class="kr">set</span><span class="p">(</span><span class="nx">key</span><span class="p">,</span> <span class="p">[]);</span>
+    <span class="p">}</span>
+    <span class="k">this</span><span class="p">.</span><span class="nx">listeners</span><span class="p">.</span><span class="kr">get</span><span class="p">(</span><span class="nx">key</span><span class="p">)</span><span class="o">!</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="nx">callback</span><span class="p">);</span>
+  <span class="p">}</span>
+  
+  <span class="kr">private</span> <span class="nx">notify</span><span class="p">(</span><span class="nx">key</span>: <span class="kt">string</span><span class="p">,</span> <span class="nx">value</span>: <span class="kt">any</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">this</span><span class="p">.</span><span class="nx">listeners</span><span class="p">.</span><span class="kr">get</span><span class="p">(</span><span class="nx">key</span><span class="p">)</span><span class="o">?</span><span class="p">.</span><span class="nx">forEach</span><span class="p">(</span><span class="nx">cb</span> <span class="o">=&gt;</span> <span class="nx">cb</span><span class="p">(</span><span class="nx">value</span><span class="p">));</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</pre><hr/>
+<h5 id="---8">🟡 中等: 错误处理不完善，用户感知弱</h5>
+<p><strong>涉及文件</strong>: 全局</p>
+<p><strong>问题描述</strong>:
+文档中&#34;改进建议&#34;部分提到：</p>
+<ul>
+<li>“部分错误仅记录日志”</li>
+<li>“用户看不到错误提示”</li>
+<li>“缺少错误恢复机制”</li>
+</ul>
+<p>这导致用户遇到问题时无法及时获得反馈。</p>
+<p><strong>改进建议</strong>:</p>
+<pre class="chroma"><span class="c1">// 全局错误处理
+</span><span class="c1"></span><span class="nb">window</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s1">&#39;error&#39;</span><span class="p">,</span> <span class="p">(</span><span class="nx">e</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
+  <span class="nx">showErrorNotification</span><span class="p">(</span><span class="s1">&#39;发生意外错误，请刷新页面&#39;</span><span class="p">);</span>
+  <span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">&#39;[Global Error]&#39;</span><span class="p">,</span> <span class="nx">e</span><span class="p">);</span>
+<span class="p">});</span>
+
+<span class="nb">window</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s1">&#39;unhandledrejection&#39;</span><span class="p">,</span> <span class="p">(</span><span class="nx">e</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
+  <span class="nx">showErrorNotification</span><span class="p">(</span><span class="s1">&#39;数据处理失败&#39;</span><span class="p">);</span>
+  <span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">&#39;[Unhandled Rejection]&#39;</span><span class="p">,</span> <span class="nx">e</span><span class="p">.</span><span class="nx">reason</span><span class="p">);</span>
+<span class="p">});</span>
+
+<span class="c1">// 通知组件
+</span><span class="c1"></span><span class="kd">function</span> <span class="nx">showErrorNotification</span><span class="p">(</span><span class="nx">message</span>: <span class="kt">string</span><span class="p">,</span> <span class="nx">duration</span> <span class="o">=</span> <span class="mi">5000</span><span class="p">)</span> <span class="p">{</span>
+  <span class="kr">const</span> <span class="nx">notification</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nx">createElement</span><span class="p">(</span><span class="s1">&#39;div&#39;</span><span class="p">);</span>
+  <span class="nx">notification</span><span class="p">.</span><span class="nx">className</span> <span class="o">=</span> <span class="s1">&#39;error-notification&#39;</span><span class="p">;</span>
+  <span class="nx">notification</span><span class="p">.</span><span class="nx">textContent</span> <span class="o">=</span> <span class="nx">message</span><span class="p">;</span>
+  <span class="nb">document</span><span class="p">.</span><span class="nx">body</span><span class="p">.</span><span class="nx">appendChild</span><span class="p">(</span><span class="nx">notification</span><span class="p">);</span>
+  <span class="nx">setTimeout</span><span class="p">(()</span> <span class="o">=&gt;</span> <span class="nx">notification</span><span class="p">.</span><span class="nx">remove</span><span class="p">(),</span> <span class="nx">duration</span><span class="p">);</span>
+<span class="p">}</span>
+</pre><hr/>
+<h5 id="---9">🟡 中等: 配置持久化缺失导致用户体验断点</h5>
+<p><strong>涉及文件</strong>: 全局配置模块</p>
+<p><strong>问题描述</strong>:
+用户配置（通道、分组、视图设置）不保存，每次打开扩展需要重新配置，影响连续使用体验。</p>
+<p><strong>改进建议</strong>:</p>
+<pre class="chroma"><span class="c1">// Extension 侧：保存配置
+</span><span class="c1"></span><span class="nx">vscode</span><span class="p">.</span><span class="nx">commands</span><span class="p">.</span><span class="nx">executeCommand</span><span class="p">(</span><span class="s1">&#39;vscode.setContext&#39;</span><span class="p">,</span> <span class="s1">&#39;devUnitrace.config&#39;</span><span class="p">,</span> <span class="p">{</span>
+  <span class="nx">channels</span><span class="p">,</span>
+  <span class="nx">curveGroups</span><span class="p">,</span>
+  <span class="nx">viewSpanMs</span><span class="p">,</span>
+  <span class="nx">windowState</span><span class="o">:</span> <span class="p">{</span> <span class="nx">width</span><span class="p">,</span> <span class="nx">height</span><span class="p">,</span> <span class="nx">scrollPosition</span> <span class="p">}</span>
+<span class="p">});</span>
+
+<span class="c1">// Webview 侧：恢复配置
+</span><span class="c1"></span><span class="nb">window</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s1">&#39;message&#39;</span><span class="p">,</span> <span class="p">(</span><span class="nx">e</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
+  <span class="k">if</span> <span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">data</span><span class="p">.</span><span class="kr">type</span> <span class="o">===</span> <span class="s1">&#39;init-config&#39;</span><span class="p">)</span> <span class="p">{</span>
+    <span class="kr">const</span> <span class="nx">config</span> <span class="o">=</span> <span class="nx">e</span><span class="p">.</span><span class="nx">data</span><span class="p">.</span><span class="nx">config</span><span class="p">;</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nx">config</span><span class="p">.</span><span class="nx">channels</span><span class="p">)</span> <span class="nx">restoreChannels</span><span class="p">(</span><span class="nx">config</span><span class="p">.</span><span class="nx">channels</span><span class="p">);</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nx">config</span><span class="p">.</span><span class="nx">curveGroups</span><span class="p">)</span> <span class="nx">restoreGroups</span><span class="p">(</span><span class="nx">config</span><span class="p">.</span><span class="nx">curveGroups</span><span class="p">);</span>
+  <span class="p">}</span>
+<span class="p">});</span>
+</pre><hr/>
+<h5 id="---10">🟢 轻微: 代码中缺少单元测试</h5>
+<p><strong>涉及文件</strong>: 文档中&#34;4.1 代码质量&#34;待改进项</p>
+<p><strong>问题描述</strong>:
+仅有手动测试，缺少自动化测试覆盖，特别是核心算法（Downsampler）和业务逻辑（CurveManager）。</p>
+<p><strong>改进建议</strong>:
+添加 Jest 测试框架和基础测试用例：</p>
+<pre class="chroma"><span class="c1">// tests/Downsampler.test.ts
+</span><span class="c1"></span><span class="kr">import</span> <span class="p">{</span> <span class="nx">Downsampler</span> <span class="p">}</span> <span class="kr">from</span> <span class="s1">&#39;../src/utils/Downsampler&#39;</span><span class="p">;</span>
+
+<span class="nx">describe</span><span class="p">(</span><span class="s1">&#39;Downsampler&#39;</span><span class="p">,</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="p">{</span>
+  <span class="kr">const</span> <span class="nx">generateTestData</span> <span class="o">=</span> <span class="p">(</span><span class="nx">count</span>: <span class="kt">number</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
+    <span class="kr">const</span> <span class="nx">timestamps</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Float64Array</span><span class="p">(</span><span class="nx">count</span><span class="p">);</span>
+    <span class="kr">const</span> <span class="nx">values</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Float64Array</span><span class="p">(</span><span class="nx">count</span><span class="p">);</span>
+    <span class="k">for</span> <span class="p">(</span><span class="kd">let</span> <span class="nx">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">i</span> <span class="o">&lt;</span> <span class="nx">count</span><span class="p">;</span> <span class="nx">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+      <span class="nx">timestamps</span><span class="p">[</span><span class="nx">i</span><span class="p">]</span> <span class="o">=</span> <span class="nx">i</span><span class="p">;</span>
+      <span class="nx">values</span><span class="p">[</span><span class="nx">i</span><span class="p">]</span> <span class="o">=</span> <span class="nb">Math</span><span class="p">.</span><span class="nx">sin</span><span class="p">(</span><span class="nx">i</span> <span class="o">*</span> <span class="mf">0.1</span><span class="p">);</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="p">{</span> <span class="nx">timestamps</span><span class="p">,</span> <span class="nx">values</span> <span class="p">};</span>
+  <span class="p">};</span>
+
+  <span class="nx">it</span><span class="p">(</span><span class="s1">&#39;should preserve first and last points&#39;</span><span class="p">,</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="p">{</span>
+    <span class="kr">const</span> <span class="p">{</span> <span class="nx">timestamps</span><span class="p">,</span> <span class="nx">values</span> <span class="p">}</span> <span class="o">=</span> <span class="nx">generateTestData</span><span class="p">(</span><span class="mi">1000</span><span class="p">);</span>
+    <span class="kr">const</span> <span class="nx">result</span> <span class="o">=</span> <span class="nx">Downsampler</span><span class="p">.</span><span class="nx">downsample</span><span class="p">(</span><span class="nx">timestamps</span><span class="p">,</span> <span class="nx">values</span><span class="p">,</span> <span class="mi">100</span><span class="p">);</span>
+    <span class="nx">expect</span><span class="p">(</span><span class="nx">result</span><span class="p">.</span><span class="nx">timestamps</span><span class="p">[</span><span class="mi">0</span><span class="p">]).</span><span class="nx">toBe</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+    <span class="nx">expect</span><span class="p">(</span><span class="nx">result</span><span class="p">.</span><span class="nx">timestamps</span><span class="p">[</span><span class="nx">result</span><span class="p">.</span><span class="nx">timestamps</span><span class="p">.</span><span class="nx">length</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]).</span><span class="nx">toBe</span><span class="p">(</span><span class="mi">999</span><span class="p">);</span>
+  <span class="p">});</span>
+
+  <span class="nx">it</span><span class="p">(</span><span class="s1">&#39;should handle empty input&#39;</span><span class="p">,</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="p">{</span>
+    <span class="kr">const</span> <span class="nx">result</span> <span class="o">=</span> <span class="nx">Downsampler</span><span class="p">.</span><span class="nx">downsample</span><span class="p">(</span><span class="k">new</span> <span class="nx">Float64Array</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="k">new</span> <span class="nx">Float64Array</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="mi">100</span><span class="p">);</span>
+    <span class="nx">expect</span><span class="p">(</span><span class="nx">result</span><span class="p">.</span><span class="nx">timestamps</span><span class="p">.</span><span class="nx">length</span><span class="p">).</span><span class="nx">toBe</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+  <span class="p">});</span>
+  
+  <span class="nx">it</span><span class="p">(</span><span class="s1">&#39;should downsample 1M points in &lt;50ms&#39;</span><span class="p">,</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="p">{</span>
+    <span class="kr">const</span> <span class="p">{</span> <span class="nx">timestamps</span><span class="p">,</span> <span class="nx">values</span> <span class="p">}</span> <span class="o">=</span> <span class="nx">generateTestData</span><span class="p">(</span><span class="mi">1</span><span class="nx">_000_000</span><span class="p">);</span>
+    <span class="kr">const</span> <span class="nx">start</span> <span class="o">=</span> <span class="nx">performance</span><span class="p">.</span><span class="nx">now</span><span class="p">();</span>
+    <span class="nx">Downsampler</span><span class="p">.</span><span class="nx">downsample</span><span class="p">(</span><span class="nx">timestamps</span><span class="p">,</span> <span class="nx">values</span><span class="p">,</span> <span class="mi">1000</span><span class="p">);</span>
+    <span class="nx">expect</span><span class="p">(</span><span class="nx">performance</span><span class="p">.</span><span class="nx">now</span><span class="p">()</span> <span class="o">-</span> <span class="nx">start</span><span class="p">).</span><span class="nx">toBeLessThan</span><span class="p">(</span><span class="mi">50</span><span class="p">);</span>
+  <span class="p">});</span>
+<span class="p">});</span>
+</pre><hr/>
+<h5 id="heading-50">整体改进建议</h5>
+<p><strong>短期（下一个Sprint）</strong>:</p>
+<ol>
+<li><strong>添加单元测试</strong> - 优先覆盖 Downsampler、CurveManager、SignalGenerator</li>
+<li><strong>完善错误处理</strong> - 全局异常捕获 + 用户友好的错误提示</li>
+<li><strong>配置持久化</strong> - 实现 channels、groups、viewSettings 的保存/恢复</li>
+<li><strong>资源清理</strong> - 确保 Webview 销毁时移除所有事件监听器</li>
+</ol>
+<p><strong>中期</strong>:</p>
+<ol>
+<li>状态管理重构 - 引入统一的状态管理器</li>
+<li>性能监控 - 添加内存、帧率、耗时的实时监控</li>
+<li>边界条件强化 - 完善降采样、信号生成的边界检查</li>
+</ol>
+<p><strong>长期</strong>:</p>
+<ol>
+<li>自动化集成测试</li>
+<li>性能基准测试套件</li>
+<li>完整的 TypeScript 类型定义</li>
+</ol>
+<hr/>
+<h5 id="heading-51">总结性评价</h5>
+<p>DevUniTrace 第一次迭代的成果<strong>超出预期</strong>：</p>
+<ul>
+<li>✅ 成功实现了百万级数据可视化</li>
+<li>✅ 性能指标全部达标（内存 ~160MB，渲染 60fps，响应 &lt;50ms）</li>
+<li>✅ 交互体验专业，曲线分组功能创新</li>
+</ul>
+<p><strong>主要风险</strong>：</p>
+<ul>
+<li>🟡 测试覆盖不足，长期维护成本高</li>
+<li>🟡 错误处理薄弱，影响生产环境稳定性</li>
+<li>🟡 配置不持久化，影响用户体验连续性</li>
+</ul>
+<p><strong>建议优先级</strong>：修复资源泄漏隐患 → 完善错误处理 → 添加单元测试 → 实现配置持久化</p>
+<hr/>
+<h5 id="heading-52">代码审查</h5>
+<p>本次审查的对象是 Sprint 回顾文档（非功能代码），审查内容侧重于文档中描述的技术方案和潜在风险点。实际代码需要从版本控制系统中获取源文件进行进一步审查。</p>
+<hr/>
+<h4 id="-docdevunitrace-readmemd">文件: doc/DevUniTrace-第一次迭代/README.md</h4>
+<h5 id="heading-53">功能与架构概述</h5>
+<p>本项目为DevUniTrace，一个数据可视化示波器应用，采用Extension Host + Webview架构，使用TypeScript开发，前端渲染基于uPlot高性能Canvas图表库。项目实现了信号生成器、曲线管理、LTTB降采样等核心功能，支持百万级数据点流畅展示。</p>
+<p><strong>总体评价</strong>: 项目文档结构完整，技术选型合理，架构设计具有扩展性。文档覆盖了Sprint全流程，从需求到实现再到回顾，体系健全。</p>
+<h5 id="heading-54">工作量评估</h5>
+<p>文档内容详实，包含5个主要文档章节，预计编写工作量约8-12小时。文档组织清晰，导航友好，适合不同角色阅读。</p>
+<h5 id="heading-55">代码质量评价</h5>
+<p>由于本次审查对象为README.md文档而非实际源代码，无法对代码实现质量进行直接评估。但从文档描述来看：</p>
+<ul>
+<li>技术选型合理（uPlot + LTTB）</li>
+<li>架构设计清晰（IDataSource接口、CurveManager模块化设计）</li>
+<li>性能指标明确（100万+数据点、10fps刷新率、&lt;50ms响应）</li>
+</ul>
+<h5 id="heading-56">详细问题列表</h5>
+<h5 id="--readmemd">🟢 轻微: README.md缺少代码审查相关的必要元信息</h5>
+<ul>
+<li><strong>问题</strong>: 作为代码审查文档，缺少审查日期、审查人、提交SHA等关键元数据</li>
+<li><strong>原因</strong>: 文档仅记录了文档自身的版本信息（v1.0），未提供代码审查上下文</li>
+<li><strong>改进建议</strong>: 在文档头部添加审查元信息区块</li>
+</ul>
+<pre class="chroma"><span class="gu">## 代码审查信息
+</span><span class="gu"></span><span class="k">-</span> **审查日期**: [日期]
+<span class="k">-</span> **审查人**: [审查者]
+<span class="k">-</span> **提交版本**: [commit SHA]
+<span class="k">-</span> **审查范围**: [具体文件和变更]
+</pre><h5 id="---11">🟡 中等: 文档中提及的性能指标缺乏验证依据</h5>
+<ul>
+<li><strong>问题</strong>: 文档声称&#34;100万+数据点&#34;、“10fps刷新率”、<code>&lt;50ms响应时间</code>、约160MB内存占用，但未说明测试环境、测试方法、数据来源</li>
+<li><strong>原因</strong>: 性能指标可能来自开发环境理想条件，未经过系统性性能测试</li>
+<li><strong>改进建议</strong>: 添加性能测试报告章节，包含测试环境配置、测试用例、测量方法、具体数值</li>
+<li><strong>涉及文件</strong>: README.md 第95-100行</li>
+</ul>
+<h5 id="---12">🟡 中等: 技术债务描述过于简略</h5>
+<ul>
+<li><strong>问题</strong>: 文档中&#34;技术债务和下一步计划&#34;部分仅列出待办事项，未说明当前存在的具体技术债务及其影响</li>
+<li><strong>原因</strong>: 技术债务部分引用自<code>01-Sprint概览.md</code>，但README作为入口文档应提供更直观的摘要</li>
+<li><strong>改进建议</strong>: 在README.md中增加&#34;当前技术债务&#34;小节，明确列出已识别的技术债务及风险等级</li>
+</ul>
+<h5 id="---13">🟢 轻微: 文档链接指向可能失效</h5>
+<ul>
+<li><strong>问题</strong>: 所有文档内链接为相对路径 <code>./01-Sprint概览.md</code> 形式，如果目录结构变化会导致链接失效</li>
+<li><strong>原因</strong>: 缺乏链接验证机制</li>
+<li><strong>改进建议</strong>: 考虑添加脚注或使用锚点索引，增强文档可维护性</li>
+</ul>
+<h5 id="---14">🟢 轻微: 安全相关描述缺失</h5>
+<ul>
+<li><strong>问题</strong>: 文档未提及任何安全相关的内容，包括：
+<ul>
+<li>敏感数据处理（如CSV文件内容安全）</li>
+<li>Webview与Extension Host通信安全</li>
+<li>外部输入验证（信号生成器参数边界）</li>
+</ul>
+</li>
+<li><strong>原因</strong>: 项目处于第一次迭代，可能尚未考虑安全设计</li>
+<li><strong>改进建议</strong>: 在技术设计文档中增加安全考虑章节</li>
+</ul>
+<h5 id="---15">🟡 中等: 关键算法实现引用不完整</h5>
+<ul>
+<li><strong>问题</strong>: 文档提到&#34;LTTB降采样完整代码&#34;在<code>04-实现细节与关键代码.md</code>中，但README.md未说明该代码是否经过单元测试验证</li>
+<li><strong>原因</strong>: 缺少测试覆盖信息</li>
+<li><strong>改进建议</strong>: 在代码统计部分增加测试覆盖信息，如&#34;单元测试覆盖率: X%&#34;</li>
+</ul>
+<h5 id="heading-57">整体改进建议</h5>
+<ol>
+<li><strong>完善审查元信息</strong>: 为文档添加审查上下文信息，便于追踪</li>
+<li><strong>补充性能测试证据</strong>: 将性能指标数据化、测试化，提供可验证的数据支撑</li>
+<li><strong>增加安全章节</strong>: 在技术设计文档中补充安全考量</li>
+<li><strong>添加测试覆盖</strong>: 文档化测试状态，建立质量信心</li>
+<li><strong>技术债务显性化</strong>: 明确列出当前技术债务及其影响范围</li>
+</ol>
+<h5 id="heading-58">总结性评价</h5>
+<p>本README.md作为项目入口文档，结构完整、内容丰富、导航清晰，有效承担了项目概览和快速导航职能。作为第一次迭代的文档记录，达到预期目标。</p>
+<p>建议在后续迭代中：</p>
+<ul>
+<li>加强性能指标的实证支持</li>
+<li>增加安全设计考量</li>
+<li>完善测试覆盖文档化</li>
+<li>将技术债务可视化，便于优先级排序</li>
+</ul>
+<p>项目架构设计合理，技术选型得当，具备良好的扩展基础。</p>
+<h5 id="heading-59">代码审查</h5>
+<p>本次审查对象为README.md文档而非源代码，因此无法直接发现代码层面的Bug、逻辑漏洞、死循环、并发风险等问题。如需进行代码级审查，请提供实际源代码文件（.ts/.js）进行审查。</p>
+<hr/>
+<h2 id="heading-60">四、结论与建议</h2>
+<h2 id="heading-61">代码审查总结</h2>
+<h3 id="--2">整体质量评级：<strong>良-中</strong></h3>
+<p>项目功能完整，技术选型合理（uPlot + LTTB 组合适合大数据可视化），架构设计清晰，实现了百万级数据示波器展示的核心目标。但存在<strong>2个严重问题</strong>和<strong>4个中等优先级问题</strong>需要优先修复。</p>
+<hr/>
+<h3 id="heading-62">关键风险点</h3>
+<ol>
+<li><strong>内存泄漏风险</strong> — 事件监听器未清理（<code>ensureGlobalDragListeners</code>、<code>_signalGenerator.on(&#39;data&#39;)</code>），数据无限累积无上限控制</li>
+<li><strong>类型安全缺失</strong> — 大量使用 <code>any</code>，特别是 <code>uPlot</code> 和 <code>acquireVsCodeApi</code> 完全无类型约束</li>
+<li><strong>资源管理不完善</strong> — CSV写入器缺少 <code>closeAll()</code> 方法，进程退出时数据可能未刷盘</li>
+<li><strong>LTTB 算法精度问题</strong> — 使用面积比较而非距离平方，存在数值精度风险</li>
+</ol>
+<hr/>
+<h3 id="next-steps">Next Steps（按优先级排序）</h3>
+<p><strong>立即修复（P0）</strong></p>
+<ul>
+<li>为 <code>uPlot</code> 和 <code>acquireVsCodeApi</code> 添加 TypeScript 类型定义</li>
+<li>实现数据量上限控制（<code>maxDataPoints</code>），防止内存耗尽</li>
+<li>在 <code>_dispose</code> 中清理所有事件监听器</li>
+<li>为 CsvWriter 添加 <code>closeAll()</code> 和错误处理</li>
+</ul>
+<p><strong>短期改进（P1）</strong></p>
+<ul>
+<li>实现 <code>updateChartData</code> 节流机制，避免高频重绘</li>
+<li>补充边界检查（数组索引、DOM查询结果）</li>
+<li>添加全局异常捕获和用户友好的错误提示</li>
+<li>实现配置持久化（通道、分组、视图设置）</li>
+</ul>
+<p><strong>中期优化（P2）</strong></p>
+<ul>
+<li>引入单元测试框架，覆盖 Downsampler、CurveManager、SignalGenerator</li>
+<li>将 Webview 全局状态封装为类或 Store</li>
+<li>提取常量配置（Magic Numbers 集中管理）</li>
+<li>修正 LTTB 算法实现（使用距离平方代替面积）</li>
+</ul>
+<hr/>
+<h3 id="heading-63">积极方面</h3>
+<p>代码结构清晰，函数命名语义明确，注释充分；UI/UX 交互设计专业（拖拽、缩放、分组、Tooltip）；使用了 Float64Array 和 LTTB 等正确的性能优化技术。</p>
+<p>建议优先解决类型安全和内存管理问题，这两个问题不修复将直接影响项目在生产环境下的稳定性。</p>
+
+</div>
+</div>
+
+    </div>
+</body>
+</html>
